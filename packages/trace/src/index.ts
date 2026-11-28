@@ -1,0 +1,5 @@
+export type { Confidence, FileKind, GlossaryBridge, IndexedFile, Lexicon, RepoFile, RepoIndex, TraceHit, TraceOptions, TraceResult, TraceUnit } from './types.js'
+export { buildIndex, loadIndex, classify, SEARCH_OPTIONS, type BuildOptions, type LoadedIndex } from './build.js'
+export { possiblyImplemented, rankAll, traceFindings, bridgeTerms } from './query.js'
+export { tokenize, splitCode } from './tokenize.js'
+export { DEFAULT_LEXICON } from './default-lexicon.js'

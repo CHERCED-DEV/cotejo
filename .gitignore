@@ -8,3 +8,4 @@ coverage/
 .cotejo-cache/
 modelos/
 *.log
+sitio/

@@ -4,3 +4,5 @@ export { OutsideRootError, resolveInsideRoot, isInside, relativeToRoot, toPosix 
 export { loadRules } from './rules.js'
 export { readBaseline, writeBaseline, fingerprints, DEFAULT_BASELINE, type BaselineEntry, type BaselineFile } from './baseline.js'
 export { parseArgs } from './args.js'
+export { indexRepo, traceUnits } from './layers.js'
+export { walkRepo, parseIgnore, isIgnored } from './walk.js'

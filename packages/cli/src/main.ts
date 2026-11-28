@@ -46,7 +46,8 @@ Uso:
                   [--idioma es|en] [--repo <carpeta>] [--indice <indice.json>] [--semantica --modelos <carpeta>]
                   [--reglas <carpeta>] [--linea-base <archivo>] [--raiz <carpeta>] [--archivo <salida>]
                   [--max 1000] [--falla-con error|warning|note|nunca]
-  cotejo indexar --repo <carpeta> --archivo <indice.json>
+  cotejo indexar --repo <carpeta> --archivo <indice.json> [--incluir app,lib] [--excluir "**/privado/**"]
+                  [--imanes content/datos.ts]
   cotejo linea-base crear <spec.md...> | aceptar <spec.md> <huella...> | descartar <spec.md> <huella...> | listar
                   [--archivo .cotejo-baseline.json] [--quien <nombre>] [--motivo <texto>]
 

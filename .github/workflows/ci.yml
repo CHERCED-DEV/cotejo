@@ -29,6 +29,17 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Repo del sitio para la prueba de «posiblemente implementado» (solo lectura)
+        uses: actions/checkout@v4
+        with:
+          repository: CHERCED-DEV/CHERCED-WORLD
+          path: sitio
+          sparse-checkout: |
+            app
+            components
+            lib
+            content
+
       - name: Dependencias
         run: npm ci
 
@@ -39,6 +50,8 @@ jobs:
 
       - name: Suite (incluye la reproducibilidad y la métrica sintética)
         run: npm test
+        env:
+          COTEJO_SITIO: ${{ github.workspace }}/sitio
 
       - name: Medición con el corpus sintético (tres semillas)
         run: npm run bench

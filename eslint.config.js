@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/node_modules/**', 'corpus/out/**', 'bench/out/**', 'dist-release/**', 'coverage/**'],
+    ignores: ['**/dist/**', '**/node_modules/**', 'corpus/out/**', 'bench/out/**', 'dist-release/**', 'coverage/**', 'sitio/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,

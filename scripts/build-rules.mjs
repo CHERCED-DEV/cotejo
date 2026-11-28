@@ -26,5 +26,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const body = JSON.stringify(raw, null, 2)
   const out = `import { ruleSetFromData, type RawRuleSet } from './rules-data.js'\nimport type { RuleSet } from './types.js'\n\nconst RAW: RawRuleSet = ${body}\n\nexport const DEFAULT_RULES: RuleSet = ruleSetFromData(RAW)\n`
   writeFileSync(join(root, 'packages', 'core', 'src', 'default-rules.ts'), out)
-  console.log(`default-rules.ts: ${raw.rules.length} reglas, diccionarios ${Object.keys(raw.dictionaries).join(', ')}`)
+  const lexicon = YAML.parse(readFileSync(join(root, 'rules', 'lexicon', 'es-en.yml'), 'utf8'))
+  const lex = `import type { Lexicon } from './types.js'
+
+export const DEFAULT_LEXICON: Lexicon = ${JSON.stringify({ version: String(lexicon.version), terms: lexicon.terms }, null, 2)}
+`
+  writeFileSync(join(root, 'packages', 'trace', 'src', 'default-lexicon.ts'), lex)
+  console.log(`default-rules.ts: ${raw.rules.length} reglas, diccionarios ${Object.keys(raw.dictionaries).join(', ')}; default-lexicon.ts: ${Object.keys(lexicon.terms).length} términos`)
 }

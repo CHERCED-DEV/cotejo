@@ -1,0 +1,624 @@
+{
+  "cotejo": "0.1.0",
+  "fecha": "2026-11-27",
+  "sitio": {
+    "commit": "23efe75",
+    "alcance": [
+      "app",
+      "components",
+      "lib",
+      "content"
+    ]
+  },
+  "msTotal": 1504,
+  "archivos": 958,
+  "imanes": [
+    "content/account.ts",
+    "content/ailab/agent.ts",
+    "content/ailab/catalog.ts",
+    "content/ailab/plugin-example/index.ts",
+    "content/ailab/plugin-example/sources.json",
+    "content/ailab/route/core.ts",
+    "content/ailab/showcases/despacho.ts",
+    "content/engineering/history.json",
+    "content/i18n/en/ailab.json",
+    "content/i18n/en/engineering.json",
+    "content/i18n/es/ailab.json",
+    "content/i18n/es/engineering.json",
+    "content/i18n/es/experience.json",
+    "content/i18n/es/route.json",
+    "content/mini-cherced/background.md",
+    "content/mini-cherced/borradores/chatgpt-2026-11-14.md",
+    "content/mini-cherced/identity.ts",
+    "content/mini-cherced/personalidad.md",
+    "content/pitches.ts",
+    "content/posts/post4/en.mdx",
+    "content/posts/post4/es.mdx",
+    "content/posts/post5/en.mdx",
+    "content/posts/post5/es.mdx",
+    "content/posts/post6/en.mdx",
+    "content/posts/post6/es.mdx",
+    "content/posts/post7/en.mdx",
+    "content/posts/post7/es.mdx",
+    "content/projects.ts",
+    "content/site.ts",
+    "content/synergos-architecture.ts",
+    "content/synergos-showcase.ts",
+    "content/types.ts"
+  ],
+  "variantes": [
+    {
+      "variante": "bm25 sin puente",
+      "ms": 39,
+      "aciertoTop5": 4,
+      "existentes": 10,
+      "noExistentesSinAfirmacion": 9,
+      "noExistentes": 10,
+      "existentesConAfirmacion": 3,
+      "filas": [
+        {
+          "id": "T-01",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "app/[lang]/feed.xml/rss.ts",
+          "puntajeTop1": 182.289
+        },
+        {
+          "id": "T-02",
+          "existe": true,
+          "aciertoTop5": false,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/ailab/voice-commands.ts",
+          "puntajeTop1": 146.963
+        },
+        {
+          "id": "T-03",
+          "existe": true,
+          "aciertoTop5": false,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "lib/ai/editorial/assist.ts",
+          "puntajeTop1": 71.806
+        },
+        {
+          "id": "T-04",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 3,
+          "confianza": "baja",
+          "top1": "content/i18n/es/ailab.json",
+          "puntajeTop1": 104.045
+        },
+        {
+          "id": "T-05",
+          "existe": true,
+          "aciertoTop5": false,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/common.json",
+          "puntajeTop1": 90.55
+        },
+        {
+          "id": "T-06",
+          "existe": true,
+          "aciertoTop5": false,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/engineering/history.json",
+          "puntajeTop1": 32.316
+        },
+        {
+          "id": "T-07",
+          "existe": true,
+          "aciertoTop5": false,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/admin.json",
+          "puntajeTop1": 138.596
+        },
+        {
+          "id": "T-08",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "app/llms.txt/route.ts",
+          "puntajeTop1": 122.088
+        },
+        {
+          "id": "T-09",
+          "existe": true,
+          "aciertoTop5": false,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/posts/post6/es.mdx",
+          "puntajeTop1": 83.002
+        },
+        {
+          "id": "T-10",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "media",
+          "top1": "app/robots.ts",
+          "puntajeTop1": 86.467
+        },
+        {
+          "id": "T-11",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/ailab/ui-pieces.ts",
+          "puntajeTop1": 28.177
+        },
+        {
+          "id": "T-12",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/projects.ts",
+          "puntajeTop1": 46.992
+        },
+        {
+          "id": "T-13",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/contact.json",
+          "puntajeTop1": 76.898
+        },
+        {
+          "id": "T-14",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/editorial.ts",
+          "puntajeTop1": 26.93
+        },
+        {
+          "id": "T-15",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "lib/ai/match/simulator.ts",
+          "puntajeTop1": 46.397
+        },
+        {
+          "id": "T-16",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/admin.json",
+          "puntajeTop1": 52.452
+        },
+        {
+          "id": "T-17",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/contact.json",
+          "puntajeTop1": 31.219
+        },
+        {
+          "id": "T-18",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/posts/post6/es.mdx",
+          "puntajeTop1": 17.567
+        },
+        {
+          "id": "T-19",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/mini-cherced/borradores/chatgpt-2026-11-14.md",
+          "puntajeTop1": 30.113
+        },
+        {
+          "id": "T-20",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "media",
+          "top1": "components/admin/editorial/BlogStudio.tsx",
+          "puntajeTop1": 35.727
+        }
+      ]
+    },
+    {
+      "variante": "bm25 con léxico genérico",
+      "ms": 59,
+      "aciertoTop5": 9,
+      "existentes": 10,
+      "noExistentesSinAfirmacion": 9,
+      "noExistentes": 10,
+      "existentesConAfirmacion": 6,
+      "filas": [
+        {
+          "id": "T-01",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "app/[lang]/feed.xml/rss.ts",
+          "puntajeTop1": 815.978
+        },
+        {
+          "id": "T-02",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 4,
+          "confianza": "baja",
+          "top1": "content/ailab/voice-commands.ts",
+          "puntajeTop1": 516.302
+        },
+        {
+          "id": "T-03",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 5,
+          "confianza": "baja",
+          "top1": "lib/ai/editorial/assist.ts",
+          "puntajeTop1": 223.978
+        },
+        {
+          "id": "T-04",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "media",
+          "top1": "components/ailab/voice/Transcriber.tsx",
+          "puntajeTop1": 573.769
+        },
+        {
+          "id": "T-05",
+          "existe": true,
+          "aciertoTop5": false,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "components/site/metadata.ts",
+          "puntajeTop1": 174.042
+        },
+        {
+          "id": "T-06",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "components/experience/CommandPalette.tsx",
+          "puntajeTop1": 446.414
+        },
+        {
+          "id": "T-07",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 2,
+          "confianza": "baja",
+          "top1": "content/i18n/es/admin.json",
+          "puntajeTop1": 765.333
+        },
+        {
+          "id": "T-08",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "app/llms.txt/route.ts",
+          "puntajeTop1": 122.088
+        },
+        {
+          "id": "T-09",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "components/ailab/saga/SagaSimulator.tsx",
+          "puntajeTop1": 511.662
+        },
+        {
+          "id": "T-10",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "media",
+          "top1": "app/robots.ts",
+          "puntajeTop1": 86.467
+        },
+        {
+          "id": "T-11",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/ailab/ui-pieces.ts",
+          "puntajeTop1": 57.653
+        },
+        {
+          "id": "T-12",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/projects.ts",
+          "puntajeTop1": 142.295
+        },
+        {
+          "id": "T-13",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/admin.json",
+          "puntajeTop1": 355.478
+        },
+        {
+          "id": "T-14",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/admin.json",
+          "puntajeTop1": 87.516
+        },
+        {
+          "id": "T-15",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "lib/ai/match/simulator.ts",
+          "puntajeTop1": 75.676
+        },
+        {
+          "id": "T-16",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/admin.json",
+          "puntajeTop1": 380.901
+        },
+        {
+          "id": "T-17",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/contact.json",
+          "puntajeTop1": 96.526
+        },
+        {
+          "id": "T-18",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/synergos-showcase.ts",
+          "puntajeTop1": 30.86
+        },
+        {
+          "id": "T-19",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/projects.ts",
+          "puntajeTop1": 82.218
+        },
+        {
+          "id": "T-20",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "media",
+          "top1": "app/[lang]/inbox/(panel)/blog/page.tsx",
+          "puntajeTop1": 191.341
+        }
+      ]
+    },
+    {
+      "variante": "bm25 con léxico y glosario de la spec",
+      "ms": 75,
+      "aciertoTop5": 9,
+      "existentes": 10,
+      "noExistentesSinAfirmacion": 9,
+      "noExistentes": 10,
+      "existentesConAfirmacion": 6,
+      "filas": [
+        {
+          "id": "T-01",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "app/[lang]/feed.xml/rss.ts",
+          "puntajeTop1": 815.978
+        },
+        {
+          "id": "T-02",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 4,
+          "confianza": "baja",
+          "top1": "content/ailab/voice-commands.ts",
+          "puntajeTop1": 516.302
+        },
+        {
+          "id": "T-03",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 5,
+          "confianza": "baja",
+          "top1": "lib/ai/editorial/assist.ts",
+          "puntajeTop1": 223.978
+        },
+        {
+          "id": "T-04",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "components/ailab/voice/Transcriber.tsx",
+          "puntajeTop1": 799.586
+        },
+        {
+          "id": "T-05",
+          "existe": true,
+          "aciertoTop5": false,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "components/site/metadata.ts",
+          "puntajeTop1": 174.042
+        },
+        {
+          "id": "T-06",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "components/experience/CommandPalette.tsx",
+          "puntajeTop1": 446.414
+        },
+        {
+          "id": "T-07",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 2,
+          "confianza": "baja",
+          "top1": "content/i18n/es/admin.json",
+          "puntajeTop1": 765.333
+        },
+        {
+          "id": "T-08",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "app/llms.txt/route.ts",
+          "puntajeTop1": 122.088
+        },
+        {
+          "id": "T-09",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "alta",
+          "top1": "components/ailab/saga/SagaSimulator.tsx",
+          "puntajeTop1": 511.662
+        },
+        {
+          "id": "T-10",
+          "existe": true,
+          "aciertoTop5": true,
+          "puesto": 1,
+          "confianza": "media",
+          "top1": "app/robots.ts",
+          "puntajeTop1": 86.467
+        },
+        {
+          "id": "T-11",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/ailab/ui-pieces.ts",
+          "puntajeTop1": 57.653
+        },
+        {
+          "id": "T-12",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/projects.ts",
+          "puntajeTop1": 142.295
+        },
+        {
+          "id": "T-13",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/admin.json",
+          "puntajeTop1": 355.478
+        },
+        {
+          "id": "T-14",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/admin.json",
+          "puntajeTop1": 87.516
+        },
+        {
+          "id": "T-15",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "lib/ai/match/simulator.ts",
+          "puntajeTop1": 75.676
+        },
+        {
+          "id": "T-16",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/admin.json",
+          "puntajeTop1": 380.901
+        },
+        {
+          "id": "T-17",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/i18n/es/contact.json",
+          "puntajeTop1": 96.526
+        },
+        {
+          "id": "T-18",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/synergos-showcase.ts",
+          "puntajeTop1": 30.86
+        },
+        {
+          "id": "T-19",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "baja",
+          "top1": "content/projects.ts",
+          "puntajeTop1": 82.218
+        },
+        {
+          "id": "T-20",
+          "existe": false,
+          "aciertoTop5": null,
+          "puesto": null,
+          "confianza": "media",
+          "top1": "app/[lang]/inbox/(panel)/blog/page.tsx",
+          "puntajeTop1": 191.341
+        }
+      ]
+    }
+  ]
+}

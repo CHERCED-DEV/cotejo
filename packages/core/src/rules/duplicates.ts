@@ -2,6 +2,27 @@ import type { Unit } from '../ingest.js'
 import { tokenize, type LexiconSets } from '../text.js'
 import { MAX_EVIDENCE, type RuleContext } from './context.js'
 
+const NON_WORD = /[^\p{L}\p{N}_]+/gu
+const ID_LIKE = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]{0,7}-\d+(?:\.\d+)*[a-z]?|[a-z]{1,4}\d{2,}[a-z]?)(?![\p{L}\p{N}_])/gu
+const NUMBER = /(?<![\p{L}\p{N}_])\d+(?:[.,]\d+)*(?![\p{L}\p{N}_])/gu
+const NON_SKELETON = /[^\p{L}\p{N}_§#]+/gu
+
+function legacyTokens(u: Unit) {
+  return tokenize(u.foldedText.slice(u.bodyStart)).filter((t) => t.kind !== 'punct')
+}
+
+function legacyNorm(u: Unit): string {
+  return legacyTokens(u)
+    .map((t) => t.value)
+    .join(' ')
+}
+
+function legacySkel(u: Unit): string {
+  return legacyTokens(u)
+    .map((t) => (t.kind === 'id' ? '§' : t.kind === 'num' ? '#' : t.value))
+    .join(' ')
+}
+
 const SCOPE = new Set(['requirement', 'criterion', 'story', 'question', 'task', 'item', 'row'])
 
 function shingles(text: string, k: number, dict: Map<string, number>): number[] {
@@ -67,22 +88,22 @@ export function duplicateRules(ctx: RuleContext): void {
   const candidates: Array<{ u: Unit; norm: string; skel: string }> = []
   for (const u of doc.units) {
     if (!SCOPE.has(u.kind)) continue
-    const tokens = tokenize(u.foldedText.slice(u.bodyStart)).filter((t) => t.kind !== 'punct')
-    if (tokens.length < minWords) continue
-    const norm = tokens.map((t) => t.value).join(' ')
-    const skel = tokens.map((t) => (t.kind === 'id' ? '§' : t.kind === 'num' ? '#' : t.value)).join(' ')
+    const body = u.foldedText.slice(u.bodyStart)
+    const norm = body.replace(NON_WORD, ' ').trim()
+    if (norm.split(' ').length < minWords) continue
+    const skel = body.replace(ID_LIKE, ' § ').replace(NUMBER, ' # ').replace(NON_SKELETON, ' ').trim()
     candidates.push({ u, norm, skel })
   }
   const byText = groupBy(candidates, (c) => c.norm)
   if (exact) {
     const unlabeledSeverity = ctx.param(exact, 'unlabeledSeverity', 'note') as 'note' | 'warning' | 'error'
-    for (const [norm, units] of byText) {
+    for (const units of byText.values()) {
       if (units.length < 2) continue
       const labeled = units.filter((u) => u.unitId !== null).length
       ctx.emit(
         exact,
         units.slice(0, MAX_EVIDENCE).map((u) => ctx.evidence({ unit: u.index })),
-        [norm],
+        [legacyNorm(units[0] as Unit)],
         { components: { copies: units.length }, severity: labeled >= 2 ? exact.severity : unlabeledSeverity },
       )
     }
@@ -163,7 +184,7 @@ export function duplicateRules(ctx: RuleContext): void {
     ctx.emit(
       near,
       [ctx.evidence({ unit: first.index }), ctx.evidence({ unit: second.index })],
-      [[a.norm, b.norm].sort()],
+      [[legacySkel(ua), legacySkel(ub)].sort()],
       { components: { jaccard, threshold, shingle: k } },
     )
   }

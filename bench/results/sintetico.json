@@ -1,0 +1,521 @@
+{
+  "cotejo": "0.1.0",
+  "fecha": "2026-11-27",
+  "maquina": {
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+    "hilos": 8,
+    "ramGb": 34.1,
+    "node": "v20.19.0",
+    "plataforma": "win32 10.0.26200"
+  },
+  "semillas": [
+    {
+      "seed": 14,
+      "corpus": {
+        "lines": 9991,
+        "bytes": 1184789,
+        "units": 6660,
+        "specSha256": "e7dfc03ad0789a938964a49b95ff1998f0a1713d878d6a60f071e3f87a563bd0",
+        "truthSha256": "79106662ce2e2bd52f64e0c2ee6c111bba34873256be1e89912e745e277c79c7"
+      },
+      "c1": {
+        "coldMs": 965.9,
+        "warmMedianMs": 759.7,
+        "warmRunsMs": [
+          827.3,
+          853.6,
+          692.2,
+          554.8
+        ],
+        "cpuMs": 1641,
+        "maxRssMb": 339.1,
+        "heapUsedMb": 100.2
+      },
+      "reproducible": {
+        "hashes": [
+          "46f1f9fd9f5a0000d4823eaa50180823adfb4b9a0e8de2fc1f3b5da9cd42f671"
+        ],
+        "same": true
+      },
+      "reportHash": "46f1f9fd9f5a0000d4823eaa50180823adfb4b9a0e8de2fc1f3b5da9cd42f671",
+      "findings": {
+        "total": 1153,
+        "bySeverity": {
+          "error": 73,
+          "warning": 105,
+          "note": 975
+        },
+        "byRule": {
+          "conflict.polarity": 19,
+          "ids.duplicate": 9,
+          "conflict.value": 20,
+          "references.broken-anchor": 10,
+          "references.unknown-id": 15,
+          "duplicates.exact": 519,
+          "language.loophole": 15,
+          "language.subjective": 8,
+          "glossary.undefined-acronym": 13,
+          "language.superlative": 10,
+          "language.and-or": 4,
+          "language.vague": 19,
+          "language.open-ended": 2,
+          "duplicates.near-exact": 4,
+          "glossary.unused-term": 2,
+          "glossary.unused-acronym": 4,
+          "ids.requirement-without-criterion": 480
+        }
+      },
+      "tokens": {
+        "spec": 356781,
+        "compact": 5002,
+        "ratio": 0.014
+      },
+      "scores": {
+        "id_duplicado": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "referencia_rota": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "duplicado_exacto": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "outsideTruth": 489
+        },
+        "termino_vago": {
+          "tp": 58,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "outsideTruth": 0
+        },
+        "acronimo_sin_definir": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "outsideTruth": 0
+        },
+        "glosario_sin_uso": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "contradiccion_numerica": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "polaridad_opuesta": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "casi_exacto_shingles": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 40,
+          "precision": 0,
+          "recall": 0,
+          "f1": null
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "corpus": {
+        "lines": 9996,
+        "bytes": 1185446,
+        "units": 6660,
+        "specSha256": "a3e662cce4badd0e3491ebcfda4cc9dad035f938e611c57d76b698a3e4c07d37",
+        "truthSha256": "3d4de927ff999213f87f55276ab4a2cc053b467eb8fdc2f73e990085dc52c64f"
+      },
+      "c1": {
+        "coldMs": 693.9,
+        "warmMedianMs": 612.6,
+        "warmRunsMs": [
+          627.5,
+          566.6,
+          597.6,
+          756.3
+        ],
+        "cpuMs": 1454,
+        "maxRssMb": 357.6,
+        "heapUsedMb": 85.4
+      },
+      "reproducible": {
+        "hashes": [
+          "0ebe5f5b00c0fb960ef6556b2366a31e0fcb9f02034a3111f286742672047d61"
+        ],
+        "same": true
+      },
+      "reportHash": "0ebe5f5b00c0fb960ef6556b2366a31e0fcb9f02034a3111f286742672047d61",
+      "findings": {
+        "total": 1128,
+        "bySeverity": {
+          "error": 71,
+          "warning": 102,
+          "note": 955
+        },
+        "byRule": {
+          "conflict.polarity": 19,
+          "references.unknown-id": 16,
+          "references.broken-anchor": 7,
+          "conflict.value": 20,
+          "ids.duplicate": 9,
+          "glossary.undefined-acronym": 13,
+          "language.vague": 23,
+          "duplicates.exact": 516,
+          "language.open-ended": 5,
+          "language.loophole": 10,
+          "language.superlative": 9,
+          "language.and-or": 9,
+          "duplicates.near-exact": 1,
+          "language.subjective": 2,
+          "glossary.unused-term": 2,
+          "glossary.unused-acronym": 4,
+          "ids.requirement-without-criterion": 463
+        }
+      },
+      "tokens": {
+        "spec": 357040,
+        "compact": 4808,
+        "ratio": 0.0135
+      },
+      "scores": {
+        "id_duplicado": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "referencia_rota": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "duplicado_exacto": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "outsideTruth": 486
+        },
+        "termino_vago": {
+          "tp": 58,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "outsideTruth": 0
+        },
+        "acronimo_sin_definir": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "outsideTruth": 0
+        },
+        "glosario_sin_uso": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "contradiccion_numerica": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "polaridad_opuesta": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "casi_exacto_shingles": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 40,
+          "precision": 0,
+          "recall": 0,
+          "f1": null
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "corpus": {
+        "lines": 10019,
+        "bytes": 1189096,
+        "units": 6689,
+        "specSha256": "68609b6b6c2f2300f42ef1c2bd422aefe8c8187373b7ab294486adca3fa586f3",
+        "truthSha256": "0450ebf6591442c125eeb1ed7a040f7fb0188d20b30c49277e19ce9abe423bad"
+      },
+      "c1": {
+        "coldMs": 708.7,
+        "warmMedianMs": 628,
+        "warmRunsMs": [
+          837.5,
+          633.2,
+          622.7,
+          576.1
+        ],
+        "cpuMs": 1453,
+        "maxRssMb": 350.7,
+        "heapUsedMb": 97.8
+      },
+      "reproducible": {
+        "hashes": [
+          "b69bd0aa4dc70e6ae2c27b324f78478fe0cbbad5c0f261af78a95186d42f8634"
+        ],
+        "same": true
+      },
+      "reportHash": "b69bd0aa4dc70e6ae2c27b324f78478fe0cbbad5c0f261af78a95186d42f8634",
+      "findings": {
+        "total": 1119,
+        "bySeverity": {
+          "error": 72,
+          "warning": 105,
+          "note": 942
+        },
+        "byRule": {
+          "conflict.polarity": 19,
+          "conflict.value": 20,
+          "ids.duplicate": 9,
+          "references.unknown-id": 15,
+          "references.broken-anchor": 9,
+          "duplicates.exact": 507,
+          "language.superlative": 9,
+          "language.loophole": 15,
+          "language.open-ended": 7,
+          "language.vague": 13,
+          "glossary.undefined-acronym": 14,
+          "language.and-or": 4,
+          "language.subjective": 10,
+          "duplicates.near-exact": 3,
+          "glossary.unused-term": 2,
+          "glossary.unused-acronym": 4,
+          "ids.requirement-without-criterion": 459
+        }
+      },
+      "tokens": {
+        "spec": 358046,
+        "compact": 4955,
+        "ratio": 0.0138
+      },
+      "scores": {
+        "id_duplicado": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "referencia_rota": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "duplicado_exacto": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "outsideTruth": 477
+        },
+        "termino_vago": {
+          "tp": 58,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "outsideTruth": 0
+        },
+        "acronimo_sin_definir": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "outsideTruth": 0
+        },
+        "glosario_sin_uso": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "contradiccion_numerica": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "polaridad_opuesta": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "casi_exacto_shingles": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 39,
+          "precision": 0,
+          "recall": 0,
+          "f1": null
+        }
+      }
+    }
+  ],
+  "reproducibilidadEntreProcesos": [
+    {
+      "semilla": 14,
+      "mismoHash": true
+    },
+    {
+      "semilla": 41,
+      "mismoHash": true
+    },
+    {
+      "semilla": 47,
+      "mismoHash": true
+    }
+  ],
+  "total": {
+    "id_duplicado": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "referencia_rota": {
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "duplicado_exacto": {
+      "tp": 90,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "outsideTruth": 1452
+    },
+    "termino_vago": {
+      "tp": 174,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "outsideTruth": 0
+    },
+    "acronimo_sin_definir": {
+      "tp": 40,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "outsideTruth": 0
+    },
+    "glosario_sin_uso": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "contradiccion_numerica": {
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "polaridad_opuesta": {
+      "tp": 57,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "casi_exacto_shingles": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 119,
+      "precision": 0,
+      "recall": 0,
+      "f1": null
+    }
+  }
+}

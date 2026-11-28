@@ -53,6 +53,9 @@ jobs:
         env:
           COTEJO_SITIO: ${{ github.workspace }}/sitio
 
+      - name: El núcleo corre sin APIs de Node ni del DOM
+        run: npm run check:worker
+
       - name: Medición con el corpus sintético (tres semillas)
         run: npm run bench
 

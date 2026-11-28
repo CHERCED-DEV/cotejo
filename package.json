@@ -27,7 +27,8 @@
     "bench": "tsc -b && node bench/dist/medir.js",
     "bench:tokens": "tsc -b && node bench/dist/tokens.js",
     "bench:trace": "tsc -b && node bench/dist/traza.js",
-    "pack:release": "tsc -b && node scripts/pack.mjs"
+    "pack:release": "tsc -b && node scripts/pack.mjs",
+    "check:worker": "tsc -b packages/core && node --experimental-vm-modules scripts/worker-check.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -14,12 +14,100 @@ encuentra cinco fallas:
 Cada hallazgo trae su evidencia (archivo, línea, id y fragmento original), su puntaje desglosado, por qué es un
 problema y cómo refutarlo.
 
-Estado: en construcción. El repo todavía es local y no tiene releases públicos.
+**Estado:** versión 0.1.0, solo en local. El repo público `CHERCED-DEV/cotejo` y los releases esperan el visto bueno
+del autor; no hay paquete en npm.
+
+## Qué revisa
+
+La capa determinista (C1) corre sin red, sin modelos y en menos de un segundo para 10.000 líneas. Las capas C2 a C4 son
+opcionales.
+
+| Capa | Familia | Qué revisa |
+|---|---|---|
+| C1 | Estructura | Secciones obligatorias por perfil (`speckit`, `cherced`, `breve`), secciones vacías, `[NEEDS CLARIFICATION]`, `TBD` y `TODO` |
+| C1 | IDs | IDs repetidos, ancho inconsistente, requisitos sin criterio y criterios sin requisito |
+| C1 | Referencias | IDs citados que no existen, anclas rotas y, en la CLI, enlaces a archivos que no existen |
+| C1 | Glosario | Acrónimos sin definir, términos y acrónimos definidos y no usados, variantes del mismo término |
+| C1 | Números | Números sin unidad junto a magnitudes con dimensión, el mismo valor con unidades distintas |
+| C1 | Lenguaje | Vagos, subjetivos, escapatorias, superlativos, listas abiertas, «y/o» y cantidades sin número, en español y en inglés |
+| C1 | Duplicados | Exactos por texto normalizado y casi exactos por *shingles* de 5 caracteres con Jaccard de 0,9 o más |
+| C1 | Contradicción de valor | La misma frase con los números enmascarados (y las unidades normalizadas) y otro valor |
+| C1 | Polaridad opuesta | Las mismas palabras de contenido, una con negación y otra sin |
+| C1 | Cobertura (`breve`) | Criterios que no cubren ningún requisito o cubren uno que no existe, y requisitos sin criterio |
+| C2 + C3 | Semántica | Embeddings que proponen candidatos y un NLI pequeño que los ordena. Lista para revisar, nunca un veredicto |
+| C4 | Trazabilidad | «Posiblemente implementado»: BM25 sobre el repo con un puente de glosario es→en. Nunca dice «ya existe» |
+
+## Cómo se usa
+
+Mientras no haya paquete en npm, la CLI corre desde este repo:
+
+```bash
+npm ci
+npm run build
+node packages/cli/dist/bin.js analizar specs/mi-spec.md --salida resumen
+```
+
+Con el paquete publicado sería `npx cotejo analizar …`. Los comandos:
+
+```bash
+cotejo analizar <spec.md...> [--salida json|sarif|markdown|resumen] [--perfil speckit|cherced|breve] [--idioma es|en]
+                [--repo <carpeta>] [--indice <indice.json>] [--reglas <carpeta>] [--linea-base <archivo>]
+                [--raiz <carpeta>] [--archivo <salida>] [--max 1000] [--falla-con error|warning|note|nunca]
+cotejo indexar --repo <carpeta> --archivo <indice.json> [--incluir app,lib] [--excluir "**/privado/**"]
+cotejo linea-base crear <spec.md> | aceptar <spec.md> <huella|CT-n> | descartar <spec.md> <huella|CT-n> | listar
+```
+
+- **Alias en inglés:** `analyze`, `index`, `baseline`, `--output`, `--profile`, `--lang`, `--rules`, `--baseline`,
+  `--root`, `--out` y `--fail-on`.
+- **Salidas:** el JSON es la fuente de verdad, con esquema versionado. SARIF 2.1.0 lleva los 1.000 resultados más
+  severos y dice cuántos quedaron fuera. El resumen compacto es para agentes: un hallazgo por línea con la cita mínima.
+- **Código de salida:** 1 si hay hallazgos de la severidad de `--falla-con` (por defecto, `error`), 2 si la llamada
+  está mal o pide algo fuera de la raíz, 0 en otro caso.
+- **Línea base:** `.cotejo-baseline.json` en el repo analizado guarda las huellas aceptadas o descartadas, con quién,
+  cuándo y por qué. Las corridas siguientes muestran solo lo nuevo.
+- **Seguridad:** la CLI, la Action y el servidor MCP solo leen, rechazan rutas fuera de la carpeta raíz (también por
+  enlaces simbólicos), no ejecutan nada del repo analizado (el índice recorre el disco y respeta `.gitignore`, sin
+  llamar a git) y no usan la red.
+
+### GitHub Action
+
+```yaml
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  cotejo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: CHERCED-DEV/cotejo/action@main
+        with:
+          specs: 'specs/**/spec.md'
+          falla-con: nunca
+```
+
+Revisa solo las specs que cambian en el PR, sube el SARIF a code scanning y GitHub anota las líneas. En un fork sin
+permiso de code scanning deja el SARIF y el Markdown como artefacto y el resumen en el log. Cuando haya releases,
+conviene fijar una etiqueta o un SHA en lugar de `main`.
+
+### Agentes: skill de Claude Code y servidor MCP
+
+- [`skill/SKILL.md`](./skill/SKILL.md) corre la CLI, lee el resumen compacto y abre solo las líneas citadas.
+- `cotejo-mcp` es un servidor MCP local por stdio con dos herramientas de solo lectura, `cotejo_analizar` y
+  `cotejo_resumen`, sobre una carpeta raíz declarada:
+
+```json
+{ "mcpServers": { "cotejo": { "command": "node", "args": ["<cotejo>/packages/mcp/dist/bin.js", "--raiz", "<repo>"] } } }
+```
 
 ## El núcleo: `cotejo-core`
 
 Puro, síncrono y determinista: sin red, sin sistema de archivos, sin modelos y sin dependencias. Corre igual en Node 20+
-y en un Web Worker. Entra texto y sale un reporte.
+y en un Web Worker (`npm run check:worker` lo carga en un contexto sin APIs de Node ni del DOM). Entra texto y sale un
+reporte.
 
 ```ts
 import { analyze, reportHash, toSarif, toMarkdown, compactSummary } from 'cotejo-core'
@@ -32,12 +120,141 @@ toMarkdown(report, 'es')
 compactSummary(report, 'es')
 ```
 
+- **Contrato:** el de la sección «Núcleo» del plan de la 047, sin cambios. Además exporta lo que usan las capas y la
+  CLI (`ingest`, `makeFinding`, `mergeFindings`, `fileLinkFindings`, `extendRuleSet`).
+- **Reproducible:** la misma entrada y las mismas reglas dan el mismo `reportHash`, que excluye `timingsMs`. Los
+  puntajes se redondean a tres decimales.
 - **Perfiles:** `speckit`, `cherced` y `breve`. Sin perfil, Cotejo intenta reconocerlo; si no reconoce la plantilla,
   `profile` queda en `null` y no aplica las reglas de estructura.
-- **Reproducible:** la misma entrada y las mismas reglas dan el mismo `reportHash`, que excluye `timingsMs`.
-- **Línea base:** `analyze(input, { baseline: [huellas] })` oculta los hallazgos ya aceptados o descartados.
-- **Reglas como datos:** viven en `rules/` en YAML con el estilo de Vale y llegan al núcleo ya cargadas
-  (`DEFAULT_RULES`).
+- **Puntaje:** 1,0 si el hallazgo es un hecho (un ID no existe) y un peso fijo si es un indicio (un término vago vale
+  0,7; una contradicción de valor, 0,95). Los pesos viven en las reglas.
+- **Instalación sin npm:** el tarball de `npm run pack:release` (`dist-release/cotejo-core-0.1.0.tgz`) se instala por
+  URL o por ruta, con su hash en el lock.
+
+### Perfil `breve`
+
+Es el formato de las specs cortas generadas (la 046):
+
+```markdown
+# Título
+
+## Problema
+## Incluye
+## No incluye
+
+## Requisitos
+- **R-1**: …
+
+## Criterios
+- **C-1** (cubre R-1): Dado …, cuando …, entonces …
+
+## Preguntas
+- **Q-1**: ¿…? Por defecto: …
+```
+
+## Reglas como datos
+
+Las reglas y los diccionarios viven en [`rules/`](./rules) en YAML, con el estilo de las reglas de Vale: una regla por
+archivo en `rules/cotejo/`, con su familia, su nivel, su peso y sus mensajes en español y en inglés, y los diccionarios
+en `rules/dictionaries/{es,en}.yml`. El núcleo los recibe ya cargados (`DEFAULT_RULES`). Un equipo agrega los suyos sin
+tocar código:
+
+```bash
+cotejo analizar spec.md --reglas mis-reglas/
+```
+
+`mis-reglas/` puede cambiar el nivel de una regla (`id: language.vague` con `level: error`) o sumar términos
+(`lang: es` con `vague: [pronto]`). Después de editar `rules/`, `npm run rules` regenera `default-rules.ts`.
+
+## Medición
+
+Todo se reproduce con `npm run bench`, `npm run bench:tokens` y `npm run bench:trace`. Los resultados están en
+[`bench/results/`](./bench/results).
+
+**Condiciones:** laptop con Intel Core i5-10300H (4 núcleos y 8 hilos), 32 GB de RAM, Windows 11 y Node 20.19.0, el
+27 de noviembre de 2026. La máquina pudo estar compartida con otras sesiones, así que el tiempo de reloj es una cota
+pesimista.
+
+### Corpus sintético, tres semillas
+
+El generador de la 014 ([`corpus/generar_corpus.py`](./corpus/generar_corpus.py)) se corre con las semillas 14, 41 y
+47; [`corpus/semillas.json`](./corpus/semillas.json) fija las huellas, y la semilla 14 reproduce byte por byte las de la
+medición de la 014. Cada spec tiene unas 10.000 líneas y 2.170 requisitos.
+
+| Detector (C1) | Precisión | Recall | F1 | TP / FP / FN (las tres semillas) |
+|---|---|---|---|---|
+| ID repetido | 1,00 | 1,00 | 1,00 | 27 / 0 / 0 |
+| Referencia rota (ID o ancla) | 1,00 | 1,00 | 1,00 | 72 / 0 / 0 |
+| Duplicado exacto | 1,00 | 1,00 | 1,00 | 90 / 0 / 0 |
+| Término vago (todas las reglas de lenguaje) | 1,00 | 1,00 | 1,00 | 174 / 0 / 0 |
+| Acrónimo sin definir | 1,00 | 1,00 | 1,00 | 40 / 0 / 0 |
+| Término del glosario sin uso | 1,00 | 1,00 | 1,00 | 6 / 0 / 0 |
+| Contradicción de valor | 1,00 | 1,00 | 1,00 | 60 / 0 / 0 |
+| Polaridad opuesta | 1,00 | 1,00 | 1,00 | 57 / 0 / 0 |
+| Casi exacto por *shingles*, contra las paráfrasis | 0,00 | 0,00 | — | 0 / 4 / 119 |
+
+- **El 1,00 es optimista.** El corpus sintético comparte autor con las reglas: sirve para ver que el mecanismo
+  funciona, no para prometer esa precisión en specs reales.
+- **Los casi exactos no encuentran paráfrasis**, ni deben: el corpus no siembra copias con cambios mínimos, y los 4
+  hallazgos son «parecidos pero distintos» («el pedido» frente a «el pedido vencido»). Las paráfrasis son trabajo de C2
+  y C3.
+- **Lo que la verdad no etiqueta:** cada spec trae además unos 480 grupos de criterios repetidos sin ID, que salen como
+  notas, y entre 459 y 480 requisitos que ningún criterio cita. No entran en la métrica.
+
+| Semilla | Líneas | C1 en frío | C1 en caliente (mediana) | CPU en frío | RSS pico | Mismo hash (5 corridas y otro proceso) |
+|---|---|---|---|---|---|---|
+| 14 | 9.991 | 966 ms | 760 ms | 1.641 ms | 339 MB | sí |
+| 41 | 9.996 | 694 ms | 613 ms | 1.454 ms | 358 MB | sí |
+| 47 | 10.019 | 709 ms | 628 ms | 1.453 ms | 351 MB | sí |
+
+La meta de SC-4707 para C1 es 1 s o menos con 10.000 líneas. El spike de la 014 midió 0,23 s de CPU con reglas más
+simples y sin parser de Markdown.
+
+### Tokens que se ahorra el agente
+
+Con el mismo estimador en los dos lados (cada palabra cuenta `ceil(largo / 4)` tokens y cada signo, 1), el resumen
+compacto de cada spec de 10.000 líneas mide entre el 1,35 % y el 1,40 % de la spec: unos 5.000 tokens frente a unos
+357.000. SC-4712 pide menos del 5 %.
+
+### «Posiblemente implementado» contra el sitio
+
+Veinte requisitos del portafolio (diez existen y diez no, de la medición de la 014) contra 958 archivos de `app`,
+`components`, `lib` y `content` del repo de CHERCED-WORLD:
+
+| Variante | Existen y aparecen en los 5 primeros | No existen y no se afirma nada |
+|---|---|---|
+| BM25 sin puente | 4/10 | 9/10 |
+| BM25 con léxico genérico es→en | 9/10 | 9/10 |
+| BM25 con léxico y el glosario de la spec | 9/10 | 9/10 |
+
+- El feed RSS sale primero con `app/[lang]/feed.xml/`. SC-4706 pide 8 de 10.
+- **Es un techo optimista:** el léxico y el glosario se escribieron conociendo las veinte consultas, como el puente del
+  spike.
+- Las 20 consultas tardan menos de 0,1 s con el índice armado.
+
+### Lo que falta medir
+
+- **Corpus difícil** (P-4705): los 60 pares de requisitos que escribe el autor, reportados aparte. Pendiente, sin
+  cifras.
+- **PURE** (Ferrari, Spagnolo y Gnesi, RE 2017): se descarga al medir y no se versiona. Pendiente, sin cifras.
+- **Capas C2 y C3 con modelos reales** (`multilingual-e5-small`, `mDeBERTa-v3-base-xnli` y `nli-deberta-v3-xsmall`):
+  el código y sus pruebas con dobles están; los modelos no se descargaron en esta máquina. Las cifras de referencia son
+  las del spike de la 014.
+
+## Desarrollo
+
+```bash
+npm ci
+npm test
+npm run lint
+npm run typecheck
+npm run bench
+```
+
+- Monorepo con npm workspaces: `cotejo-core`, `cotejo-semantic`, `cotejo-trace`, `cotejo` (CLI), `cotejo-mcp` y la
+  Action.
+- El corpus se genera con Python 3 (`npm run corpus`); la suite lo genera si falta y comprueba sus huellas.
+- La prueba contra el sitio corre si encuentra su repo (`COTEJO_SITIO=<ruta>`); el CI lo baja en solo lectura.
 
 ## Origen y crédito
 
@@ -48,7 +265,9 @@ Cotejo convierte en producto la investigación y la medición de la propuesta 01
 - [investigación](https://github.com/CHERCED-DEV/CHERCED-WORLD/blob/main/specs/014-gestor-de-specs/investigacion.md);
 - [medición](https://github.com/CHERCED-DEV/CHERCED-WORLD/tree/main/specs/014-gestor-de-specs/medicion).
 
-El generador del corpus sintético y el script de medición vienen de esa medición.
+El generador del corpus sintético, la evaluación por detector y los veinte requisitos de la traza vienen de esa
+medición. Las lecciones del spike están en el código: los límites de palabra van en Unicode, y las reglas de valor y de
+polaridad van sobre la frase enmascarada, no sobre pares parecidos por coseno.
 
 ## Licencia
 

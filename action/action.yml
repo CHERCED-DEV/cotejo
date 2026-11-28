@@ -1,0 +1,98 @@
+name: Cotejo
+description: Revisa las specs que cambian en el PR, sin LLM y sin red, y sube los hallazgos como SARIF.
+author: Camilo Hernandez
+branding:
+  icon: check-square
+  color: gray-dark
+
+inputs:
+  specs:
+    description: Patrones (glob) de las specs a revisar, separados por coma o salto de línea.
+    default: 'specs/**/spec.md'
+  perfil:
+    description: speckit, cherced o breve. Vacío para reconocerlo solo.
+    default: ''
+  idioma:
+    description: es o en. Vacío para detectarlo.
+    default: ''
+  max-resultados:
+    description: Tope de resultados en el SARIF, por severidad.
+    default: '1000'
+  falla-con:
+    description: error, warning, note o nunca. Por defecto la Action solo informa.
+    default: 'nunca'
+  todas:
+    description: true para revisar todas las specs y no solo las que cambian.
+    default: 'false'
+  linea-base:
+    description: Archivo de línea base del repo analizado.
+    default: '.cotejo-baseline.json'
+  sarif:
+    description: Ruta del SARIF que se genera.
+    default: 'cotejo.sarif'
+  markdown:
+    description: Ruta del reporte Markdown que se genera.
+    default: 'cotejo.md'
+  subir-sarif:
+    description: true para subir el SARIF a code scanning.
+    default: 'true'
+
+outputs:
+  sarif:
+    description: Ruta del SARIF.
+    value: ${{ steps.cotejo.outputs.sarif }}
+  errores:
+    description: Cantidad de hallazgos de severidad error.
+    value: ${{ steps.cotejo.outputs.errores }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Preparar Cotejo
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: |
+        npm ci --no-audit --no-fund --ignore-scripts
+        npx tsc -b packages/core packages/cli action
+
+    - name: Revisar las specs
+      id: cotejo
+      shell: bash
+      env:
+        INPUT_SPECS: ${{ inputs.specs }}
+        INPUT_PERFIL: ${{ inputs.perfil }}
+        INPUT_IDIOMA: ${{ inputs.idioma }}
+        INPUT_MAX_RESULTADOS: ${{ inputs.max-resultados }}
+        INPUT_FALLA_CON: ${{ inputs.falla-con }}
+        INPUT_TODAS: ${{ inputs.todas }}
+        INPUT_LINEA_BASE: ${{ inputs.linea-base }}
+        INPUT_SARIF: ${{ inputs.sarif }}
+        INPUT_MARKDOWN: ${{ inputs.markdown }}
+      run: node "${{ github.action_path }}/dist/main.js"
+
+    - name: Subir el SARIF a code scanning
+      id: upload
+      if: always() && inputs.subir-sarif == 'true' && steps.cotejo.outputs.sarif != ''
+      continue-on-error: true
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ steps.cotejo.outputs.sarif }}
+        category: cotejo
+
+    - name: Sin permisos de code scanning (fork): el reporte queda como artefacto
+      if: always() && steps.cotejo.outputs.sarif != '' && (steps.upload.outcome == 'failure' || inputs.subir-sarif != 'true')
+      uses: actions/upload-artifact@v4
+      with:
+        name: cotejo-reporte
+        path: |
+          ${{ inputs.sarif }}
+          ${{ inputs.markdown }}
+
+    - name: Aviso
+      if: always() && steps.upload.outcome == 'failure'
+      shell: bash
+      run: echo "::warning title=Cotejo::No se pudo subir el SARIF (fork o sin permiso security-events). El reporte quedó como artefacto y el resumen está en el log."

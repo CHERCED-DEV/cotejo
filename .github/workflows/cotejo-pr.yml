@@ -1,0 +1,27 @@
+name: cotejo en el PR
+
+on:
+  pull_request:
+    paths:
+      - 'action/fixtures/**'
+      - 'action/**'
+      - 'packages/core/**'
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  cotejo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cotejo sobre las specs de prueba que cambian
+        uses: ./action
+        with:
+          specs: 'action/fixtures/**/*.md'
+          falla-con: nunca

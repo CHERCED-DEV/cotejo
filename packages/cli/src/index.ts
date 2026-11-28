@@ -1,0 +1,6 @@
+export { main, HELP, UsageError, type Io } from './main.js'
+export { analyzeFile, combineSarif, type FileAnalysis, type FileOptions } from './analyze-file.js'
+export { OutsideRootError, resolveInsideRoot, isInside, relativeToRoot, toPosix } from './paths.js'
+export { loadRules } from './rules.js'
+export { readBaseline, writeBaseline, fingerprints, DEFAULT_BASELINE, type BaselineEntry, type BaselineFile } from './baseline.js'
+export { parseArgs } from './args.js'

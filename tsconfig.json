@@ -5,6 +5,12 @@
       "path": "packages/core"
     },
     {
+      "path": "packages/cli"
+    },
+    {
+      "path": "action"
+    },
+    {
       "path": "bench"
     }
   ]

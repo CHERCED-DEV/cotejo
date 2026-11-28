@@ -14,12 +14,6 @@
   "references": [
     {
       "path": "../core"
-    },
-    {
-      "path": "../trace"
-    },
-    {
-      "path": "../semantic"
     }
   ]
 }

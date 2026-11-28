@@ -49,7 +49,7 @@ jobs:
 
       - name: Tarballs
         run: |
-          npm run pack:release
+          npm run pack:release -- packages/core packages/semantic packages/trace
           cd dist-release
           sha256sum *.tgz > SHA256SUMS
 

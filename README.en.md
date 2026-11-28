@@ -14,8 +14,8 @@ tokens, and finds five kinds of defects:
 Every finding carries its evidence (file, line, id and original fragment), a broken-down score, why it is a problem
 and how to refute it.
 
-**Status:** version 0.1.0, local only. The public `CHERCED-DEV/cotejo` repository and its releases are waiting for the
-author's approval; there is no npm package.
+**Status:** version 0.1.0. Each release carries the `cotejo-core`, `cotejo-semantic` and `cotejo-trace` tarballs,
+which install by URL. There is no npm package, so the CLI, the Action and the MCP server run from this repository.
 
 ## What it checks
 
@@ -91,7 +91,7 @@ jobs:
 
 It reviews only the specs that change in the PR, uploads the SARIF to code scanning and GitHub annotates the lines. In
 a fork without code scanning permission it keeps the SARIF and the Markdown as an artifact and the summary in the log.
-Once there are releases, pin a tag or a SHA instead of `main`.
+Pin a tag (`@v0.1.0`) or a SHA instead of `main`.
 
 ### Agents: Claude Code skill and MCP server
 
@@ -128,8 +128,10 @@ compactSummary(report, 'en')
   recognize the template, `profile` is `null` and the structure rules do not apply.
 - **Score:** 1.0 when the finding is a fact (an ID does not exist) and a fixed weight when it is a signal (a vague term
   is worth 0.7; a value conflict, 0.95). The weights live in the rules.
-- **Install without npm:** the tarball from `npm run pack:release` (`dist-release/cotejo-core-0.1.0.tgz`) installs by
-  URL or path, with its hash in the lockfile.
+- **Install without npm:** each release carries `cotejo-core-<version>.tgz` and its `SHA256SUMS`. It installs by URL,
+  with its hash in the lockfile:
+  `npm install https://github.com/CHERCED-DEV/cotejo/releases/download/v0.1.0/cotejo-core-0.1.0.tgz`. Locally it comes
+  from `npm run pack:release`, in `dist-release/`.
 
 ### The `breve` profile
 

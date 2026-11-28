@@ -6,3 +6,4 @@ export { readBaseline, writeBaseline, fingerprints, DEFAULT_BASELINE, type Basel
 export { parseArgs } from './args.js'
 export { indexRepo, traceUnits } from './layers.js'
 export { walkRepo, parseIgnore, isIgnored } from './walk.js'
+export { semanticUnits, resolvedPairs, EMBEDDING_MODEL, NLI_MODELS } from './semantic.js'

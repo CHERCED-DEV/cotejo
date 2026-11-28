@@ -218,3 +218,15 @@ describe('cotejo analizar --repo e indexar (capa C4)', () => {
     expect(await main(['analizar', 'specs/spec.md', '--repo', '../fuera'], t.io)).toBe(2)
   })
 })
+
+describe('cotejo analizar --semantica', () => {
+  it('no baja nada: sin carpeta de modelos o sin el motor instalado, falla con un mensaje claro', async () => {
+    const sin = io()
+    expect(await main(['analizar', 'specs/spec.md', '--semantica'], sin.io)).toBe(2)
+    expect(sin.err()).toContain('--modelos')
+    mkdirSync(join(root, 'modelos-vacios'), { recursive: true })
+    const vacio = io()
+    expect(await main(['analizar', 'specs/spec.md', '--semantica', '--modelos', join(root, 'modelos-vacios')], vacio.io)).toBe(2)
+    expect(vacio.err()).toMatch(/@huggingface\/transformers|modelos/)
+  })
+})

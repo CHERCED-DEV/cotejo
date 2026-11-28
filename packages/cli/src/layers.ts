@@ -7,6 +7,7 @@ import type { FileAnalysis } from './analyze-file.js'
 import { UsageError } from './errors.js'
 import type { Io } from './main.js'
 import { resolveInsideRoot, toPosix } from './paths.js'
+import { runSemantic } from './semantic.js'
 import { walkRepo } from './walk.js'
 
 const now = () => performance.now()
@@ -63,7 +64,6 @@ export function traceUnits(text: string, path: string, lang: 'es' | 'en'): { uni
 
 export async function extraLayers(a: FileAnalysis, args: ParsedArgs, io: Io, root: string, baseline: readonly string[]): Promise<CotejoReport> {
   let report = a.report
-  if (args.flags.has('semantica')) throw new UsageError('las capas C2 y C3 (--semantica) todavía no están disponibles en esta versión')
   const t0 = now()
   const index = traceIndex(args, io, root)
   if (index) {
@@ -72,6 +72,10 @@ export async function extraLayers(a: FileAnalysis, args: ParsedArgs, io: Io, roo
     const results = possiblyImplemented(units, index.loaded, { glossary, excludePaths: [self] })
     const findings = traceFindings(results, a.path, DEFAULT_RULES)
     report = mergeFindings(report, { findings, baseline, timingsMs: { C4: now() - t0 } })
+  }
+  if (args.flags.has('semantica')) {
+    const s = await runSemantic(a.text, a.path, report, flag(args, 'modelos'))
+    report = mergeFindings(report, { findings: s.findings, models: s.models, onnxRuntime: s.onnxRuntime, timingsMs: s.timings, baseline })
   }
   return report
 }

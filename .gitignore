@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+dist-release/
+corpus/out/
+bench/out/
+coverage/
+.cotejo-cache/
+modelos/
+*.log

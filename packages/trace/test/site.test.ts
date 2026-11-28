@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { traceUnits } from 'cotejo'
 import { DEFAULT_RULES } from 'cotejo-core'
 import { possiblyImplemented, traceFindings } from 'cotejo-trace'
@@ -12,7 +12,10 @@ describe.skipIf(!site)('20 requisitos del portafolio contra el repo del sitio (S
   const truth = JSON.parse(readFileSync(join(FIXTURES, 'traza.json'), 'utf8')) as TraceTruth
   const spec = readFileSync(join(FIXTURES, 'portafolio.md'), 'utf8')
   const { units, glossary } = traceUnits(spec, 'portafolio.md', 'es')
-  const loaded = siteIndex(site as string)
+  let loaded: ReturnType<typeof siteIndex>
+  beforeAll(() => {
+    loaded = siteIndex(site as string)
+  })
 
   it('lee los 20 requisitos y el glosario que hace de puente', () => {
     expect(units.map((u) => u.id)).toEqual(truth.map((t) => t.id))

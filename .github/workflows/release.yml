@@ -1,0 +1,63 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Dependencias
+        run: npm ci
+
+      - name: La etiqueta coincide con la versión de los paquetes
+        run: |
+          version="$(node -p "require('./packages/core/package.json').version")"
+          test "${GITHUB_REF_NAME#v}" = "$version"
+
+      - name: Tipos y lint
+        run: |
+          npm run typecheck
+          npm run lint
+
+      - name: Suite
+        run: npm test
+
+      - name: Medición con el corpus sintético (tres semillas)
+        run: npm run bench
+
+      - name: Tarballs
+        run: |
+          npm run pack:release
+          cd dist-release
+          sha256sum *.tgz > SHA256SUMS
+
+      - name: Release con los tarballs como assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist-release/*.tgz dist-release/SHA256SUMS bench/results/sintetico.json \
+            --title "Cotejo $GITHUB_REF_NAME" \
+            --notes-file bench/results/sintetico.md \
+            --verify-tag

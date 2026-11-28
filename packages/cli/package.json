@@ -1,0 +1,50 @@
+{
+  "name": "cotejo",
+  "version": "0.1.0",
+  "description": "CLI de Cotejo: cotejo analizar spec.md --repo ../app --salida sarif",
+  "license": "MIT",
+  "author": "Camilo Hernandez",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CHERCED-DEV/cotejo.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/CHERCED-DEV/cotejo#readme",
+  "bin": {
+    "cotejo": "./dist/bin.js"
+  },
+  "dependencies": {
+    "cotejo-core": "0.1.0",
+    "cotejo-semantic": "0.1.0",
+    "cotejo-trace": "0.1.0",
+    "minisearch": "7.2.0",
+    "yaml": "2.9.1"
+  },
+  "peerDependencies": {
+    "@huggingface/transformers": "4.3.2"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    }
+  }
+}

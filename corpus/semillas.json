@@ -1,0 +1,22 @@
+{
+  "generador": "corpus/generar_corpus.py",
+  "origen": "Medición de la propuesta 014 de CHERCED-WORLD (12 de noviembre de 2026), sin cambios de lógica",
+  "python": "3.11",
+  "semillas": [
+    {
+      "semilla": 14,
+      "spec-sintetica.md": "e7dfc03ad0789a938964a49b95ff1998f0a1713d878d6a60f071e3f87a563bd0",
+      "truth.json": "79106662ce2e2bd52f64e0c2ee6c111bba34873256be1e89912e745e277c79c7"
+    },
+    {
+      "semilla": 41,
+      "spec-sintetica.md": "a3e662cce4badd0e3491ebcfda4cc9dad035f938e611c57d76b698a3e4c07d37",
+      "truth.json": "3d4de927ff999213f87f55276ab4a2cc053b467eb8fdc2f73e990085dc52c64f"
+    },
+    {
+      "semilla": 47,
+      "spec-sintetica.md": "68609b6b6c2f2300f42ef1c2bd422aefe8c8187373b7ab294486adca3fa586f3",
+      "truth.json": "0450ebf6591442c125eeb1ed7a040f7fb0188d20b30c49277e19ce9abe423bad"
+    }
+  ]
+}

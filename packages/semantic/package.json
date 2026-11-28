@@ -1,0 +1,42 @@
+{
+  "name": "cotejo-semantic",
+  "version": "0.1.0",
+  "description": "Capas semánticas opcionales de Cotejo: candidatos por embeddings y orden por NLI sobre modelos ya cargados",
+  "license": "MIT",
+  "author": "Camilo Hernandez",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CHERCED-DEV/cotejo.git",
+    "directory": "packages/semantic"
+  },
+  "homepage": "https://github.com/CHERCED-DEV/cotejo#readme",
+  "peerDependencies": {
+    "cotejo-core": "0.1.0",
+    "@huggingface/transformers": "4.3.2"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    }
+  }
+}

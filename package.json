@@ -1,0 +1,42 @@
+{
+  "name": "cotejo-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cotejo: revisor de specs local y determinista",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/semantic",
+    "packages/trace",
+    "packages/cli",
+    "packages/mcp",
+    "action"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "typecheck": "tsc -b && tsc -p tsconfig.test.json",
+    "lint": "eslint .",
+    "test": "tsc -b && vitest run",
+    "rules": "node scripts/build-rules.mjs",
+    "corpus": "tsc -b bench && node bench/dist/corpus.js",
+    "bench": "tsc -b && node bench/dist/medir.js",
+    "bench:tokens": "tsc -b && node bench/dist/tokens.js",
+    "bench:trace": "tsc -b && node bench/dist/traza.js",
+    "pack:release": "tsc -b && node scripts/pack.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "20.19.43",
+    "eslint": "10.13.0",
+    "minisearch": "7.2.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.1",
+    "vitest": "4.1.12",
+    "yaml": "2.9.1"
+  }
+}

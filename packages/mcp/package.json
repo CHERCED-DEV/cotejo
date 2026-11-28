@@ -1,0 +1,41 @@
+{
+  "name": "cotejo-mcp",
+  "version": "0.1.0",
+  "description": "Servidor MCP local de Cotejo por stdio: cotejo_analizar y cotejo_resumen, de solo lectura",
+  "license": "MIT",
+  "author": "Camilo Hernandez",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CHERCED-DEV/cotejo.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://github.com/CHERCED-DEV/cotejo#readme",
+  "bin": {
+    "cotejo-mcp": "./dist/bin.js"
+  },
+  "dependencies": {
+    "cotejo": "0.1.0",
+    "cotejo-core": "0.1.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}

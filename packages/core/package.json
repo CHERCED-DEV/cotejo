@@ -1,0 +1,40 @@
+{
+  "name": "cotejo-core",
+  "version": "0.1.0",
+  "description": "Núcleo determinista de Cotejo: entra texto y sale un reporte, sin red, sin sistema de archivos y sin modelos",
+  "license": "MIT",
+  "author": "Camilo Hernandez",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CHERCED-DEV/cotejo.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/CHERCED-DEV/cotejo#readme",
+  "keywords": [
+    "spec",
+    "requirements",
+    "lint",
+    "sarif",
+    "determinista"
+  ]
+}

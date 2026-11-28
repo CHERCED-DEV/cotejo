@@ -1,0 +1,37 @@
+{
+  "name": "cotejo-trace",
+  "version": "0.1.0",
+  "description": "Trazabilidad de Cotejo contra el repo: posiblemente implementado, con BM25 y puente de glosario",
+  "license": "MIT",
+  "author": "Camilo Hernandez",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CHERCED-DEV/cotejo.git",
+    "directory": "packages/trace"
+  },
+  "homepage": "https://github.com/CHERCED-DEV/cotejo#readme",
+  "peerDependencies": {
+    "cotejo-core": "0.1.0",
+    "minisearch": "7.2.0"
+  }
+}

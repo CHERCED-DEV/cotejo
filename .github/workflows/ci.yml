@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Dependencias
+        run: npm ci
+
+      - name: Tipos y lint
+        run: |
+          npm run typecheck
+          npm run lint
+
+      - name: Suite (incluye la reproducibilidad y la métrica sintética)
+        run: npm test
+
+      - name: Medición con el corpus sintético (tres semillas)
+        run: npm run bench
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == 20
+        with:
+          name: medicion-sintetica
+          path: bench/results/

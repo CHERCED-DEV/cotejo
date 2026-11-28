@@ -1,0 +1,13 @@
+id: coverage.unknown-requirement
+family: coverage
+level: error
+kind: fact
+weight: 1
+profiles:
+  - breve
+why:
+  es: El criterio {criterion} cubre {ref}, que no existe.
+  en: Criterion {criterion} covers {ref}, which does not exist.
+howToRefute:
+  es: Corrige el ID del requisito que cubre o agrega el requisito que falta.
+  en: Fix the ID of the requirement it covers or add the missing requirement.

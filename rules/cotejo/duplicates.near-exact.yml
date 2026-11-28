@@ -1,0 +1,15 @@
+id: duplicates.near-exact
+family: duplicates
+level: warning
+kind: signal
+weight: 0.8
+params:
+  threshold: 0.9
+  shingle: 5
+  minWords: 4
+why:
+  es: Dos unidades son casi iguales (Jaccard {jaccard} con shingles de {shingle} caracteres; umbral {threshold}).
+  en: Two units are nearly identical (Jaccard {jaccard} with {shingle}-character shingles; threshold {threshold}).
+howToRefute:
+  es: Si la diferencia es intencional, hazla explícita. Si es una copia con un cambio mínimo, unifícalas.
+  en: If the difference is intentional, make it explicit. If it is a copy with a minimal change, merge them.

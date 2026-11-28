@@ -1,0 +1,16 @@
+id: trace.possibly-implemented
+family: coverage
+level: note
+kind: signal
+weight: 0.5
+layers:
+  - C4
+params:
+  top: 3
+  magnetPenalty: 0.5
+why:
+  es: "Posiblemente implementado: revisa {files} (términos: {terms}). No es una afirmación de que ya existe."
+  en: "Possibly implemented: check {files} (terms: {terms}). It does not claim that it already exists."
+howToRefute:
+  es: "Abre los archivos: si no implementan el requisito, descártalo en la línea base."
+  en: "Open the files: if they do not implement the requirement, dismiss it in the baseline."

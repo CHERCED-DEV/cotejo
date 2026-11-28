@@ -1,0 +1,11 @@
+id: ids.criterion-without-requirement
+family: ids
+level: note
+kind: signal
+weight: 0.5
+why:
+  es: El criterio {criterion} no cita ningún requisito, aunque otros criterios sí lo hacen.
+  en: Criterion {criterion} cites no requirement, although other criteria do.
+howToRefute:
+  es: Cita el requisito que verifica o explica por qué es un criterio transversal.
+  en: Cite the requirement it verifies or explain why it is a cross-cutting criterion.

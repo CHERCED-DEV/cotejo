@@ -1,0 +1,11 @@
+id: numbers.unitless-dimension
+family: numbers
+level: warning
+kind: signal
+weight: 0.7
+why:
+  es: El número {number} acompaña a una magnitud con dimensión (tiempo, tamaño, memoria…) y no trae unidad.
+  en: Number {number} goes with a dimensioned quantity (time, size, memory…) and has no unit.
+howToRefute:
+  es: Agrega la unidad (ms, s, MB…). Si es un conteo, nombra qué se cuenta.
+  en: Add the unit (ms, s, MB…). If it is a count, name what is being counted.

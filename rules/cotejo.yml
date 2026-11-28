@@ -1,0 +1,6 @@
+version: 1.0.0
+styles:
+  - cotejo
+dictionaries:
+  - dictionaries/es.yml
+  - dictionaries/en.yml

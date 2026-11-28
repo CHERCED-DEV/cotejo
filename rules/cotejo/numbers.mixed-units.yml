@@ -1,0 +1,11 @@
+id: numbers.mixed-units
+family: numbers
+level: note
+kind: signal
+weight: 0.5
+why:
+  es: "La misma frase expresa el mismo valor con unidades distintas: {values}."
+  en: "The same sentence expresses the same value with different units: {values}."
+howToRefute:
+  es: No es una contradicción, pero conviene usar una sola unidad para que nadie dude.
+  en: It is not a contradiction, but a single unit avoids doubt.

@@ -1,0 +1,13 @@
+id: structure.question-without-default
+family: structure
+level: warning
+kind: fact
+weight: 1
+profiles:
+  - breve
+why:
+  es: La pregunta {question} no tiene valor por defecto.
+  en: Question {question} has no default value.
+howToRefute:
+  es: "Agrega «Por defecto: …» para que la spec se pueda implementar aunque nadie responda."
+  en: "Add «Default: …» so the spec can be implemented even if nobody answers."

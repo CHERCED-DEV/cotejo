@@ -1,0 +1,13 @@
+id: language.subjective
+family: language
+level: warning
+kind: signal
+weight: 0.7
+extends: existence
+tokens: subjective
+why:
+  es: "«{term}» es subjetivo: depende de quién lo juzgue."
+  en: "«{term}» is subjective: it depends on who judges it."
+howToRefute:
+  es: "Di cómo se mide: una tarea, un tiempo o una tasa de éxito con personas reales. Si el término está definido con una cifra en otra parte, cita esa definición."
+  en: "Say how it is measured: a task, a time or a success rate with real people. If the term is defined with a figure elsewhere, cite that definition."

@@ -1,0 +1,570 @@
+lang: en
+vague:
+  - fast
+  - quick
+  - quickly
+  - rapid
+  - rapidly
+  - efficient
+  - efficiently
+  - adequate
+  - adequately
+  - sufficient
+  - sufficiently
+  - reasonable
+  - reasonably
+  - timely
+  - robust
+  - flexible
+  - scalable
+  - approximately
+  - roughly
+  - usually
+  - normally
+  - generally
+  - typically
+  - as soon as possible
+  - asap
+  - high performance
+  - good performance
+  - highly available
+  - high availability
+  - low cost
+subjective:
+  - easy to use
+  - easy
+  - easily
+  - user[- ]friendly
+  - intuitive
+  - intuitively
+  - friendly
+  - nice
+  - attractive
+  - elegant
+  - beautiful
+  - simple
+  - seamless
+  - seamlessly
+  - smooth
+  - smoothly
+  - pleasant
+loopholes:
+  - if possible
+  - where possible
+  - when possible
+  - as far as possible
+  - to the extent possible
+  - as appropriate
+  - where appropriate
+  - if appropriate
+  - if necessary
+  - when necessary
+  - as needed
+  - as required
+  - where applicable
+  - if applicable
+superlatives:
+  - best
+  - optimal
+  - optimally
+  - optimum
+  - perfect
+  - perfectly
+  - ideal
+  - ideally
+  - world[- ]class
+  - state[- ]of[- ]the[- ]art
+  - best[- ]in[- ]class
+openEnded:
+  - etc\.?
+  - and so on
+  - and so forth
+  - among others
+  - and others
+  - and the like
+  - or similar
+andOr:
+  - and/or
+  - or/and
+vagueQuantifiers:
+  - several
+  - some
+  - many
+  - few
+  - various
+  - numerous
+  - a lot of
+  - lots of
+  - certain
+negations:
+  - not
+  - no
+  - never
+  - cannot
+  - can't
+  - don't
+  - doesn't
+  - won't
+  - mustn't
+  - shouldn't
+  - isn't
+  - aren't
+  - shan't
+  - none
+  - neither
+  - nor
+modals:
+  - must
+  - shall
+  - should
+  - may
+  - might
+  - can
+  - could
+  - will
+  - would
+  - need
+  - needs
+  - allow
+  - allows
+  - able
+stopwords:
+  - the
+  - a
+  - an
+  - of
+  - to
+  - in
+  - on
+  - at
+  - for
+  - with
+  - by
+  - from
+  - and
+  - or
+  - as
+  - is
+  - are
+  - be
+  - been
+  - being
+  - it
+  - its
+  - that
+  - this
+  - these
+  - those
+  - which
+  - who
+  - when
+  - where
+  - than
+  - then
+  - there
+  - their
+  - they
+  - also
+  - only
+  - always
+  - each
+  - every
+  - all
+  - any
+  - other
+  - same
+  - into
+  - over
+  - under
+  - via
+  - so
+  - such
+  - system
+knownAcronyms:
+  - API
+  - URL
+  - URI
+  - HTTP
+  - HTTPS
+  - HTML
+  - CSS
+  - JSON
+  - XML
+  - YAML
+  - CSV
+  - PDF
+  - SQL
+  - ID
+  - UI
+  - UX
+  - OK
+  - CPU
+  - GPU
+  - RAM
+  - UTF
+  - ASCII
+  - ISO
+  - IEEE
+  - RFC
+  - USD
+  - EUR
+  - COP
+  - MIT
+  - PR
+  - CI
+  - SDK
+  - CLI
+  - IDE
+  - USB
+  - SVG
+  - PNG
+  - JPG
+  - JPEG
+  - GIF
+  - EE
+  - UU
+  - README
+  - LICENSE
+  - CHANGELOG
+  - MAJOR
+  - MINOR
+  - PATCH
+  - AI
+  - US
+  - UK
+  - EU
+dimensionWords:
+  - time
+  - duration
+  - latency
+  - timeout
+  - wait
+  - expiry
+  - expiration
+  - expire
+  - expires
+  - deadline
+  - interval
+  - frequency
+  - period
+  - retention
+  - size
+  - weight
+  - memory
+  - storage
+  - bandwidth
+  - speed
+  - capacity
+  - length
+  - distance
+  - height
+  - width
+  - resolution
+  - ttl
+  - window
+  - delay
+labelWords:
+  - percentile
+  - version
+  - v
+  - step
+  - level
+  - phase
+  - wave
+  - section
+  - line
+  - page
+  - chapter
+  - article
+  - module
+  - number
+  - no
+  - item
+  - point
+  - figure
+  - table
+  - appendix
+  - annex
+  - seed
+  - story
+  - priority
+  - release
+  - sprint
+  - iteration
+  - round
+  - law
+  - iso
+  - rfc
+  - node
+  - python
+  - top
+  - k
+  - spec
+pendingMarkers:
+  - TBD
+  - TODO
+  - FIXME
+  - TBC
+  - to be defined
+  - to be determined
+  - to be confirmed
+clarificationMarkers:
+  - NEEDS CLARIFICATION
+  - CLARIFY
+defaultMarkers:
+  - default
+  - by default
+  - defaults to
+units:
+  ms:
+    dimension: time
+    factor: 0.001
+  msec:
+    dimension: time
+    factor: 0.001
+  millisecond:
+    dimension: time
+    factor: 0.001
+  milliseconds:
+    dimension: time
+    factor: 0.001
+  s:
+    dimension: time
+    factor: 1
+  sec:
+    dimension: time
+    factor: 1
+  secs:
+    dimension: time
+    factor: 1
+  second:
+    dimension: time
+    factor: 1
+  seconds:
+    dimension: time
+    factor: 1
+  min:
+    dimension: time
+    factor: 60
+  mins:
+    dimension: time
+    factor: 60
+  minute:
+    dimension: time
+    factor: 60
+  minutes:
+    dimension: time
+    factor: 60
+  h:
+    dimension: time
+    factor: 3600
+  hr:
+    dimension: time
+    factor: 3600
+  hrs:
+    dimension: time
+    factor: 3600
+  hour:
+    dimension: time
+    factor: 3600
+  hours:
+    dimension: time
+    factor: 3600
+  day:
+    dimension: time
+    factor: 86400
+  days:
+    dimension: time
+    factor: 86400
+  week:
+    dimension: time
+    factor: 604800
+  weeks:
+    dimension: time
+    factor: 604800
+  month:
+    dimension: time
+    factor: 2592000
+  months:
+    dimension: time
+    factor: 2592000
+  year:
+    dimension: time
+    factor: 31536000
+  years:
+    dimension: time
+    factor: 31536000
+  byte:
+    dimension: data
+    factor: 1
+  bytes:
+    dimension: data
+    factor: 1
+  kb:
+    dimension: data
+    factor: 1000
+  kib:
+    dimension: data
+    factor: 1024
+  mb:
+    dimension: data
+    factor: 1000000
+  mib:
+    dimension: data
+    factor: 1048576
+  gb:
+    dimension: data
+    factor: 1000000000
+  gib:
+    dimension: data
+    factor: 1073741824
+  tb:
+    dimension: data
+    factor: 1000000000000
+  "%":
+    dimension: percent
+    factor: 1
+  percent:
+    dimension: percent
+    factor: 1
+  hz:
+    dimension: frequency
+    factor: 1
+  khz:
+    dimension: frequency
+    factor: 1000
+  mhz:
+    dimension: frequency
+    factor: 1000000
+  ghz:
+    dimension: frequency
+    factor: 1000000000
+  fps:
+    dimension: fps
+    factor: 1
+  px:
+    dimension: px
+    factor: 1
+  mm:
+    dimension: length
+    factor: 0.001
+  cm:
+    dimension: length
+    factor: 0.01
+  km:
+    dimension: length
+    factor: 1000
+  usd:
+    dimension: usd
+    factor: 1
+  dollars:
+    dimension: usd
+    factor: 1
+  cop:
+    dimension: cop
+    factor: 1
+  eur:
+    dimension: eur
+    factor: 1
+  euros:
+    dimension: eur
+    factor: 1
+sections:
+  userScenarios:
+    - Escenarios de usuario y pruebas
+    - Escenarios de usuario
+    - User Scenarios & Testing
+    - User Scenarios and Testing
+  stories:
+    - Historias de usuario
+    - Historia de usuario
+    - Historias
+    - Historia
+    - User Stories
+    - User Story
+  edgeCases:
+    - Casos límite
+    - Casos borde
+    - Casos extremos
+    - Edge Cases
+  requirements:
+    - Requisitos
+    - Requerimientos
+    - Requirements
+  functionalRequirements:
+    - Requisitos funcionales
+    - Requerimientos funcionales
+    - Functional Requirements
+  nonFunctionalRequirements:
+    - Requisitos no funcionales
+    - Requerimientos no funcionales
+    - Non-Functional Requirements
+    - Nonfunctional Requirements
+  keyEntities:
+    - Entidades clave
+    - Key Entities
+  successCriteria:
+    - Criterios de éxito
+    - Resultados medibles
+    - Success Criteria
+    - Measurable Outcomes
+  acceptanceCriteria:
+    - Criterios de aceptación
+    - Escenarios de aceptación
+    - Acceptance Criteria
+    - Acceptance Scenarios
+  criteria:
+    - Criterios
+    - Criteria
+  outOfScope:
+    - No incluye
+    - Fuera de alcance
+    - Fuera del alcance
+    - Excluye
+    - Out of Scope
+    - Does not include
+    - Not included
+    - Excludes
+    - Non-goals
+  inScope:
+    - Incluye
+    - Alcance
+    - Dentro del alcance
+    - Includes
+    - In Scope
+    - Scope
+  problem:
+    - Problema
+    - El problema
+    - Problem
+    - Problem statement
+  questions:
+    - Preguntas abiertas
+    - Preguntas al autor
+    - Preguntas
+    - Open Questions
+    - Questions
+  assumptions:
+    - Supuestos
+    - Assumptions
+  whatItDoes:
+    - Qué hace
+    - Qué resuelve
+    - What it does
+  glossary:
+    - Glosario
+    - Definiciones
+    - Terminología
+    - Términos
+    - Vocabulario
+    - Glossary
+    - Definitions
+    - Terminology
+    - Terms
+  acronyms:
+    - Acrónimos
+    - Siglas
+    - Abreviaturas
+    - Acrónimos y siglas
+    - Acronyms
+    - Abbreviations

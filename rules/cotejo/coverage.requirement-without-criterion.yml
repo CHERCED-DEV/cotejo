@@ -1,0 +1,13 @@
+id: coverage.requirement-without-criterion
+family: coverage
+level: warning
+kind: fact
+weight: 1
+profiles:
+  - breve
+why:
+  es: El requisito {id} no tiene ningún criterio que lo cubra.
+  en: Requirement {id} has no criterion that covers it.
+howToRefute:
+  es: Agrega un criterio con «dado, cuando, entonces» que lo verifique.
+  en: Add a given-when-then criterion that verifies it.

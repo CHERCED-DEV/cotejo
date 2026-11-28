@@ -1,0 +1,13 @@
+id: conflict.value
+family: value-conflict
+level: error
+kind: signal
+weight: 0.95
+params:
+  minContentWords: 4
+why:
+  es: "La misma frase fija valores distintos: {values}."
+  en: "The same sentence sets different values: {values}."
+howToRefute:
+  es: Si aplican a perfiles, canales o casos distintos, dilo en el texto o márcalo como excepción.
+  en: If they apply to different profiles, channels or cases, say so in the text or mark it as an exception.

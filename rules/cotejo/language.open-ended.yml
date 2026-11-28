@@ -1,0 +1,13 @@
+id: language.open-ended
+family: language
+level: warning
+kind: signal
+weight: 0.7
+extends: existence
+tokens: openEnded
+why:
+  es: "«{term}» deja la lista abierta: no se sabe qué más incluye."
+  en: "«{term}» leaves the list open: nobody knows what else it includes."
+howToRefute:
+  es: Cierra la lista o remite a la fuente que la completa. Si el término está definido con una cifra en otra parte, cita esa definición.
+  en: Close the list or point to the source that completes it. If the term is defined with a figure elsewhere, cite that definition.

@@ -1,0 +1,11 @@
+id: references.missing-file
+family: references
+level: error
+kind: fact
+weight: 1
+why:
+  es: El enlace apunta a {ref}, que no existe en el repo.
+  en: The link points to {ref}, which does not exist in the repository.
+howToRefute:
+  es: Corrige la ruta relativa o quita el enlace si el archivo se borró a propósito.
+  en: Fix the relative path or remove the link if the file was deleted on purpose.

@@ -1,0 +1,34 @@
+id: structure.missing-section
+family: structure
+level: warning
+kind: fact
+weight: 1
+params:
+  speckit.required:
+    - userScenarios|stories
+    - requirements|functionalRequirements
+    - successCriteria
+  speckit.recommended:
+    - edgeCases
+    - functionalRequirements
+  cherced.required:
+    - requirements|functionalRequirements
+  cherced.recommended:
+    - successCriteria
+    - outOfScope
+    - questions
+  breve.required:
+    - title
+    - problem
+    - inScope
+    - outOfScope
+    - requirements|functionalRequirements
+    - criteria|acceptanceCriteria|successCriteria
+  breve.recommended:
+    - questions
+why:
+  es: Falta la sección «{section}», que el perfil {profile} espera ({requirement}).
+  en: The «{section}» section that the {profile} profile expects is missing ({requirement}).
+howToRefute:
+  es: Si la sección existe con otro título, renómbrala o agrega el título como alias en el diccionario de secciones. Si no aplica a esta spec, analízala con otro perfil.
+  en: If the section exists under another title, rename it or add that title as an alias in the section dictionary. If it does not apply to this spec, analyze it with another profile.

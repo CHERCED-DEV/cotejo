@@ -1,0 +1,11 @@
+id: glossary.unused-term
+family: glossary
+level: note
+kind: signal
+weight: 0.6
+why:
+  es: El glosario define «{term}» y la spec no lo usa.
+  en: The glossary defines «{term}» and the spec does not use it.
+howToRefute:
+  es: Si la spec usa un sinónimo, unifica el término. Si sobra, quítalo del glosario.
+  en: If the spec uses a synonym, unify the term. If it is not needed, remove it from the glossary.

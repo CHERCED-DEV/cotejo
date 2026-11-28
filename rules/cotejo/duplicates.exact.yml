@@ -1,0 +1,14 @@
+id: duplicates.exact
+family: duplicates
+level: warning
+kind: fact
+weight: 1
+params:
+  minWords: 4
+  unlabeledSeverity: note
+why:
+  es: El mismo texto aparece {copies} veces.
+  en: The same text appears {copies} times.
+howToRefute:
+  es: Si es el mismo requisito, deja uno y cita su ID donde haga falta. Si aplican a contextos distintos, dilo en el texto.
+  en: If it is the same requirement, keep one and cite its ID where needed. If they apply to different contexts, say so in the text.

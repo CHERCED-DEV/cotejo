@@ -1,0 +1,11 @@
+id: ids.duplicate
+family: ids
+level: error
+kind: fact
+weight: 1
+why:
+  es: El ID {id} está definido {definitions} veces.
+  en: ID {id} is defined {definitions} times.
+howToRefute:
+  es: Si son el mismo requisito, deja una sola definición. Si son distintos, dale a uno un ID nuevo.
+  en: If they are the same requirement, keep a single definition. If they differ, give one of them a new ID.

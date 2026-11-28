@@ -1,0 +1,11 @@
+id: structure.needs-clarification
+family: structure
+level: warning
+kind: fact
+weight: 1
+why:
+  es: "Queda una marca de aclaración pendiente: «{marker}»."
+  en: "A pending clarification marker remains: «{marker}»."
+howToRefute:
+  es: Resuelve la pregunta y borra la marca, o pásala a las preguntas abiertas con su valor por defecto.
+  en: Resolve the question and remove the marker, or move it to the open questions with its default value.

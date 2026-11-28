@@ -1,0 +1,13 @@
+id: language.and-or
+family: language
+level: warning
+kind: signal
+weight: 0.7
+extends: existence
+tokens: andOr
+why:
+  es: "«{term}» admite dos lecturas: una, otra o las dos."
+  en: "«{term}» allows two readings: one, the other or both."
+howToRefute:
+  es: Escribe «A, B o ambas» o separa en dos requisitos. Si el término está definido con una cifra en otra parte, cita esa definición.
+  en: Write «A, B or both» or split it into two requirements. If the term is defined with a figure elsewhere, cite that definition.

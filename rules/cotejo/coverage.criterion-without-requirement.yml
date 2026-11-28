@@ -1,0 +1,13 @@
+id: coverage.criterion-without-requirement
+family: coverage
+level: error
+kind: fact
+weight: 1
+profiles:
+  - breve
+why:
+  es: El criterio {criterion} no cubre ningún requisito.
+  en: Criterion {criterion} covers no requirement.
+howToRefute:
+  es: Agrega los R-n que verifica, por ejemplo «(cubre R-1)».
+  en: Add the R-n it verifies, for example «(covers R-1)».

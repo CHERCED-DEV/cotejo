@@ -1,0 +1,13 @@
+id: language.vague
+family: language
+level: warning
+kind: signal
+weight: 0.7
+extends: existence
+tokens: vague
+why:
+  es: "«{term}» es vago: no se puede verificar con una prueba."
+  en: "«{term}» is vague: no test can verify it."
+howToRefute:
+  es: Reemplázalo por un valor medible (por ejemplo, «en 300 ms o menos en el percentil 95»). Si el término está definido con una cifra en otra parte, cita esa definición.
+  en: Replace it with a measurable value (for example, «in 300 ms or less at the 95th percentile»). If the term is defined with a figure elsewhere, cite that definition.

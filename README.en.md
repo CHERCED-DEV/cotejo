@@ -16,6 +16,28 @@ and how to refute it.
 
 Status: under construction. The repository is still local and has no public releases.
 
+## The core: `cotejo-core`
+
+Pure, synchronous and deterministic: no network, no file system, no models and no dependencies. It runs the same in
+Node 20+ and in a Web Worker. Text goes in, a report comes out.
+
+```ts
+import { analyze, reportHash, toSarif, toMarkdown, compactSummary } from 'cotejo-core'
+
+const report = analyze({ text, path: 'spec.md', profile: 'breve' })
+report.findings
+reportHash(report)
+toSarif(report, { max: 1000 })
+toMarkdown(report, 'en')
+compactSummary(report, 'en')
+```
+
+- **Profiles:** `speckit`, `cherced` and `breve`. Without a profile, Cotejo tries to recognize it; if it does not
+  recognize the template, `profile` is `null` and the structure rules do not apply.
+- **Reproducible:** the same input and rules give the same `reportHash`, which excludes `timingsMs`.
+- **Baseline:** `analyze(input, { baseline: [fingerprints] })` hides findings already accepted or dismissed.
+- **Rules as data:** they live in `rules/` as Vale-style YAML and reach the core already loaded (`DEFAULT_RULES`).
+
 ## Origin and credit
 
 Cotejo turns into a product the research and measurement of proposal 014 of the

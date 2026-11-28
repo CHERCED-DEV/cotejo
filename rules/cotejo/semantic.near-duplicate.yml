@@ -1,0 +1,18 @@
+id: semantic.near-duplicate
+family: duplicates
+level: note
+kind: signal
+weight: 0.5
+layers:
+  - C2
+  - C3
+params:
+  k: 5
+  cosine: 0.86
+  entailment: 0.5
+why:
+  es: "Candidato a casi duplicado (puesto {rank}): coseno {cosine}, implicación en los dos sentidos {entailment}. Es un orden para revisar, no un veredicto."
+  en: "Near-duplicate candidate (rank {rank}): cosine {cosine}, two-way entailment {entailment}. It is a ranking to review, not a verdict."
+howToRefute:
+  es: "Léelos juntos: si dicen lo mismo, unifícalos; si no, descártalo en la línea base."
+  en: "Read them together: if they say the same thing, merge them; if not, dismiss it in the baseline."

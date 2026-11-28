@@ -1,0 +1,11 @@
+id: ids.requirement-without-criterion
+family: ids
+level: note
+kind: signal
+weight: 0.5
+why:
+  es: Ningún criterio cita el requisito {id}.
+  en: No criterion cites requirement {id}.
+howToRefute:
+  es: Si otro criterio lo cubre sin citarlo, agrega el ID. Si se verifica de otra forma, dilo en el requisito.
+  en: If another criterion covers it without citing it, add the ID. If it is verified another way, say so in the requirement.

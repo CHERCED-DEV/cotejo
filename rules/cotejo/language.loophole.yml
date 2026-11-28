@@ -1,0 +1,13 @@
+id: language.loophole
+family: language
+level: warning
+kind: signal
+weight: 0.7
+extends: existence
+tokens: loopholes
+why:
+  es: "«{term}» es una escapatoria: deja la obligación a criterio de quien implementa."
+  en: "«{term}» is a loophole: it leaves the obligation to the implementer."
+howToRefute:
+  es: Di cuándo aplica y cuándo no, o quita la condición. Si el término está definido con una cifra en otra parte, cita esa definición.
+  en: Say when it applies and when it does not, or remove the condition. If the term is defined with a figure elsewhere, cite that definition.

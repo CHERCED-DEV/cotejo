@@ -1,0 +1,11 @@
+id: glossary.term-variant
+family: glossary
+level: note
+kind: signal
+weight: 0.6
+why:
+  es: El término «{term}» aparece también escrito como {variants}.
+  en: The term «{term}» also appears written as {variants}.
+howToRefute:
+  es: Si es el mismo concepto, usa una sola forma en toda la spec.
+  en: If it is the same concept, use a single spelling throughout the spec.

@@ -1,0 +1,577 @@
+lang: es
+vague:
+  - r[aá]pid[oa]s?
+  - r[aá]pidamente
+  - veloz
+  - veloces
+  - "[aá]gil(es)?"
+  - eficientes?
+  - eficientemente
+  - adecuad[oa]s?
+  - adecuadamente
+  - apropiad[oa]s?
+  - apropiadamente
+  - suficientes?
+  - suficientemente
+  - razonables?
+  - razonablemente
+  - oportun[oa]s?
+  - oportunamente
+  - robust[oa]s?
+  - flexibles?
+  - escalables?
+  - aproximadamente
+  - alrededor de
+  - normalmente
+  - generalmente
+  - habitualmente
+  - lo antes posible
+  - a la brevedad
+  - alto rendimiento
+  - buen rendimiento
+  - alta disponibilidad
+  - bajo costo
+subjective:
+  - f[aá]cil(es)? de usar
+  - f[aá]cil(es)?
+  - f[aá]cilmente
+  - intuitiv[oa]s?
+  - intuitivamente
+  - amigables?
+  - agradables?
+  - atractiv[oa]s?
+  - elegantes?
+  - bonit[oa]s?
+  - sencill[oa]s?
+  - sin fricci[oó]n
+  - transparente para el usuario
+loopholes:
+  - si es posible
+  - de ser posible
+  - en lo posible
+  - en la medida de lo posible
+  - hasta donde sea posible
+  - seg[uú]n corresponda
+  - cuando corresponda
+  - seg[uú]n sea necesario
+  - cuando sea necesario
+  - si es necesario
+  - de ser necesario
+  - si aplica
+  - cuando aplique
+  - cuando proceda
+  - si procede
+  - seg[uú]n el caso
+superlatives:
+  - (el|la|los|las) mejor(es)?
+  - "[oó]ptim[oa]s?"
+  - "[oó]ptimamente"
+  - perfect[oa]s?
+  - perfectamente
+  - insuperables?
+  - de clase mundial
+  - de primer nivel
+openEnded:
+  - etc\.?
+  - entre otros
+  - entre otras
+  - y otros
+  - y otras
+  - y dem[aá]s
+  - y similares
+  - y as[ií] sucesivamente
+andOr:
+  - y/o
+  - o/y
+vagueQuantifiers:
+  - vari[oa]s
+  - algun[oa]s
+  - much[oa]s
+  - poc[oa]s
+  - bastantes
+  - numeros[oa]s
+  - divers[oa]s
+  - ciert[oa]s
+negations:
+  - no
+  - nunca
+  - jamás
+  - ningún
+  - ninguna
+  - ninguno
+  - tampoco
+  - nadie
+  - ni
+modals:
+  - debe
+  - deben
+  - deberá
+  - deberán
+  - debería
+  - deberían
+  - puede
+  - pueden
+  - podrá
+  - podrán
+  - podría
+  - podrían
+  - poder
+  - pueda
+  - puedan
+  - permitir
+  - permita
+  - permitan
+  - permite
+  - permiten
+stopwords:
+  - el
+  - la
+  - los
+  - las
+  - lo
+  - un
+  - una
+  - unos
+  - unas
+  - de
+  - del
+  - al
+  - a
+  - en
+  - y
+  - e
+  - o
+  - u
+  - que
+  - con
+  - por
+  - para
+  - se
+  - su
+  - sus
+  - es
+  - son
+  - ser
+  - sea
+  - como
+  - más
+  - pero
+  - si
+  - entre
+  - sobre
+  - sin
+  - desde
+  - hasta
+  - cuando
+  - donde
+  - cual
+  - cuales
+  - este
+  - esta
+  - estos
+  - estas
+  - ese
+  - esa
+  - eso
+  - esto
+  - le
+  - les
+  - ya
+  - muy
+  - también
+  - solo
+  - sólo
+  - siempre
+  - todo
+  - toda
+  - todos
+  - todas
+  - cada
+  - mismo
+  - misma
+  - hay
+  - ha
+  - han
+  - fue
+  - será
+  - está
+  - están
+  - sistema
+knownAcronyms:
+  - API
+  - URL
+  - URI
+  - HTTP
+  - HTTPS
+  - HTML
+  - CSS
+  - JSON
+  - XML
+  - YAML
+  - CSV
+  - PDF
+  - SQL
+  - ID
+  - UI
+  - UX
+  - OK
+  - CPU
+  - GPU
+  - RAM
+  - UTF
+  - ASCII
+  - ISO
+  - IEEE
+  - RFC
+  - USD
+  - EUR
+  - COP
+  - MIT
+  - PR
+  - CI
+  - SDK
+  - CLI
+  - IDE
+  - USB
+  - SVG
+  - PNG
+  - JPG
+  - JPEG
+  - GIF
+  - EE
+  - UU
+  - IA
+  - README
+  - LICENSE
+  - CHANGELOG
+  - MAJOR
+  - MINOR
+  - PATCH
+dimensionWords:
+  - tiempo
+  - duración
+  - latencia
+  - timeout
+  - espera
+  - expiración
+  - expirar
+  - expira
+  - vencimiento
+  - vencer
+  - vence
+  - plazo
+  - intervalo
+  - frecuencia
+  - periodo
+  - período
+  - retención
+  - tamaño
+  - peso
+  - memoria
+  - almacenamiento
+  - ancho
+  - velocidad
+  - capacidad
+  - longitud
+  - distancia
+  - altura
+  - resolución
+  - ttl
+  - ventana
+  - demora
+  - retraso
+labelWords:
+  - percentil
+  - versión
+  - v
+  - paso
+  - nivel
+  - fase
+  - ola
+  - sección
+  - línea
+  - página
+  - capítulo
+  - artículo
+  - módulo
+  - número
+  - ítem
+  - punto
+  - figura
+  - tabla
+  - anexo
+  - semilla
+  - historia
+  - prioridad
+  - release
+  - sprint
+  - iteración
+  - ronda
+  - ley
+  - decreto
+  - iso
+  - rfc
+  - node
+  - python
+  - top
+  - k
+  - spec
+pendingMarkers:
+  - TBD
+  - TODO
+  - FIXME
+  - TBC
+  - por definir
+  - a definir
+  - pendiente de definir
+  - por confirmar
+clarificationMarkers:
+  - NEEDS CLARIFICATION
+  - NECESITA ACLARACIÓN
+  - REQUIERE ACLARACIÓN
+  - ACLARAR
+defaultMarkers:
+  - por defecto
+  - valor por defecto
+  - predeterminado
+units:
+  ms:
+    dimension: time
+    factor: 0.001
+  milisegundo:
+    dimension: time
+    factor: 0.001
+  milisegundos:
+    dimension: time
+    factor: 0.001
+  s:
+    dimension: time
+    factor: 1
+  seg:
+    dimension: time
+    factor: 1
+  segundo:
+    dimension: time
+    factor: 1
+  segundos:
+    dimension: time
+    factor: 1
+  min:
+    dimension: time
+    factor: 60
+  minuto:
+    dimension: time
+    factor: 60
+  minutos:
+    dimension: time
+    factor: 60
+  h:
+    dimension: time
+    factor: 3600
+  hora:
+    dimension: time
+    factor: 3600
+  horas:
+    dimension: time
+    factor: 3600
+  día:
+    dimension: time
+    factor: 86400
+  días:
+    dimension: time
+    factor: 86400
+  semana:
+    dimension: time
+    factor: 604800
+  semanas:
+    dimension: time
+    factor: 604800
+  mes:
+    dimension: time
+    factor: 2592000
+  meses:
+    dimension: time
+    factor: 2592000
+  año:
+    dimension: time
+    factor: 31536000
+  años:
+    dimension: time
+    factor: 31536000
+  byte:
+    dimension: data
+    factor: 1
+  bytes:
+    dimension: data
+    factor: 1
+  kb:
+    dimension: data
+    factor: 1000
+  kib:
+    dimension: data
+    factor: 1024
+  mb:
+    dimension: data
+    factor: 1000000
+  mib:
+    dimension: data
+    factor: 1048576
+  gb:
+    dimension: data
+    factor: 1000000000
+  gib:
+    dimension: data
+    factor: 1073741824
+  tb:
+    dimension: data
+    factor: 1000000000000
+  "%":
+    dimension: percent
+    factor: 1
+  porciento:
+    dimension: percent
+    factor: 1
+  hz:
+    dimension: frequency
+    factor: 1
+  khz:
+    dimension: frequency
+    factor: 1000
+  mhz:
+    dimension: frequency
+    factor: 1000000
+  ghz:
+    dimension: frequency
+    factor: 1000000000
+  fps:
+    dimension: fps
+    factor: 1
+  px:
+    dimension: px
+    factor: 1
+  mm:
+    dimension: length
+    factor: 0.001
+  cm:
+    dimension: length
+    factor: 0.01
+  km:
+    dimension: length
+    factor: 1000
+  usd:
+    dimension: usd
+    factor: 1
+  dólares:
+    dimension: usd
+    factor: 1
+  cop:
+    dimension: cop
+    factor: 1
+  pesos:
+    dimension: cop
+    factor: 1
+  eur:
+    dimension: eur
+    factor: 1
+  euros:
+    dimension: eur
+    factor: 1
+sections:
+  userScenarios:
+    - Escenarios de usuario y pruebas
+    - Escenarios de usuario
+    - User Scenarios & Testing
+    - User Scenarios and Testing
+  stories:
+    - Historias de usuario
+    - Historia de usuario
+    - Historias
+    - Historia
+    - User Stories
+    - User Story
+  edgeCases:
+    - Casos límite
+    - Casos borde
+    - Casos extremos
+    - Edge Cases
+  requirements:
+    - Requisitos
+    - Requerimientos
+    - Requirements
+  functionalRequirements:
+    - Requisitos funcionales
+    - Requerimientos funcionales
+    - Functional Requirements
+  nonFunctionalRequirements:
+    - Requisitos no funcionales
+    - Requerimientos no funcionales
+    - Non-Functional Requirements
+    - Nonfunctional Requirements
+  keyEntities:
+    - Entidades clave
+    - Key Entities
+  successCriteria:
+    - Criterios de éxito
+    - Resultados medibles
+    - Success Criteria
+    - Measurable Outcomes
+  acceptanceCriteria:
+    - Criterios de aceptación
+    - Escenarios de aceptación
+    - Acceptance Criteria
+    - Acceptance Scenarios
+  criteria:
+    - Criterios
+    - Criteria
+  outOfScope:
+    - No incluye
+    - Fuera de alcance
+    - Fuera del alcance
+    - Excluye
+    - Out of Scope
+    - Does not include
+    - Not included
+    - Excludes
+    - Non-goals
+  inScope:
+    - Incluye
+    - Alcance
+    - Dentro del alcance
+    - Includes
+    - In Scope
+    - Scope
+  problem:
+    - Problema
+    - El problema
+    - Problem
+    - Problem statement
+  questions:
+    - Preguntas abiertas
+    - Preguntas al autor
+    - Preguntas
+    - Open Questions
+    - Questions
+  assumptions:
+    - Supuestos
+    - Assumptions
+  whatItDoes:
+    - Qué hace
+    - Qué resuelve
+    - What it does
+  glossary:
+    - Glosario
+    - Definiciones
+    - Terminología
+    - Términos
+    - Vocabulario
+    - Glossary
+    - Definitions
+    - Terminology
+    - Terms
+  acronyms:
+    - Acrónimos
+    - Siglas
+    - Abreviaturas
+    - Acrónimos y siglas
+    - Acronyms
+    - Abbreviations

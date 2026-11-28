@@ -1,0 +1,11 @@
+id: references.broken-anchor
+family: references
+level: error
+kind: fact
+weight: 1
+why:
+  es: El enlace {ref} no apunta a ningún título ni ancla del documento.
+  en: Link {ref} does not point to any heading or anchor in the document.
+howToRefute:
+  es: Corrige el ancla con el título actual, o agrega un ancla explícita donde debe llegar.
+  en: Fix the anchor with the current heading, or add an explicit anchor where it should land.

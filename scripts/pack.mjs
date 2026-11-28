@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const out = join(root, 'dist-release')
-const packages = ['packages/core', 'packages/semantic', 'packages/trace', 'packages/cli', 'packages/mcp']
+const all = ['packages/core', 'packages/semantic', 'packages/trace', 'packages/cli', 'packages/mcp']
+const requested = process.argv.slice(2)
+const packages = (requested.length > 0 ? requested : all).filter((p) => existsSync(join(root, p, 'dist', 'index.js')))
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 
 mkdirSync(out, { recursive: true })

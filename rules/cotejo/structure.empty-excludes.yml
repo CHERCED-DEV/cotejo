@@ -1,0 +1,13 @@
+id: structure.empty-excludes
+family: structure
+level: error
+kind: fact
+weight: 1
+profiles:
+  - breve
+why:
+  es: "«{section}» está vacío: la spec no dice qué queda fuera."
+  en: "«{section}» is empty: the spec does not say what is left out."
+howToRefute:
+  es: Agrega al menos un punto con lo que no se hará en esta entrega.
+  en: Add at least one item with what this delivery will not do.

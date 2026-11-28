@@ -1,0 +1,13 @@
+id: language.superlative
+family: language
+level: warning
+kind: signal
+weight: 0.7
+extends: existence
+tokens: superlatives
+why:
+  es: «{term}» es un superlativo que no se puede comprobar.
+  en: «{term}» is a superlative that cannot be checked.
+howToRefute:
+  es: Cámbialo por la meta concreta contra la que se compara. Si el término está definido con una cifra en otra parte, cita esa definición.
+  en: Replace it with the concrete target it is compared against. If the term is defined with a figure elsewhere, cite that definition.

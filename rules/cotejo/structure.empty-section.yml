@@ -1,0 +1,11 @@
+id: structure.empty-section
+family: structure
+level: warning
+kind: fact
+weight: 1
+why:
+  es: La sección «{section}» no tiene contenido.
+  en: The «{section}» section has no content.
+howToRefute:
+  es: Si queda vacía a propósito, escribe por qué en una línea. Si no aplica, quítala.
+  en: If it is empty on purpose, say why in one line. If it does not apply, remove it.

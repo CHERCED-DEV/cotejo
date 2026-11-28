@@ -1,0 +1,16 @@
+id: semantic.contradiction
+family: polarity-conflict
+level: note
+kind: signal
+weight: 0.5
+layers:
+  - C2
+  - C3
+params:
+  contradiction: 0.9
+why:
+  es: "Candidato a contradicción semántica (puesto {rank}): probabilidad de contradicción {contradiction}. Es un orden para revisar, no un veredicto."
+  en: "Semantic contradiction candidate (rank {rank}): contradiction probability {contradiction}. It is a ranking to review, not a verdict."
+howToRefute:
+  es: "Léelos juntos: si se contradicen, decide cuál vale; si no, descártalo en la línea base."
+  en: "Read them together: if they contradict each other, decide which one holds; if not, dismiss it in the baseline."

@@ -1,0 +1,11 @@
+id: structure.pending-marker
+family: structure
+level: warning
+kind: fact
+weight: 1
+why:
+  es: "Queda un marcador pendiente: «{marker}»."
+  en: "A pending marker remains: «{marker}»."
+howToRefute:
+  es: Completa el dato o conviértelo en una pregunta abierta con dueño y valor por defecto.
+  en: Fill in the value or turn it into an open question with an owner and a default.

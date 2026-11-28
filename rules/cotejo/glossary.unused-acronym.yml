@@ -1,0 +1,11 @@
+id: glossary.unused-acronym
+family: glossary
+level: note
+kind: signal
+weight: 0.5
+why:
+  es: Se define el acrónimo {term} y la spec no lo usa.
+  en: Acronym {term} is defined and the spec does not use it.
+howToRefute:
+  es: Si no se usa, quítalo de la lista de acrónimos.
+  en: If it is not used, remove it from the acronym list.

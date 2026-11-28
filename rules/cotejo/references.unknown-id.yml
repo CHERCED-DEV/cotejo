@@ -1,0 +1,11 @@
+id: references.unknown-id
+family: references
+level: error
+kind: fact
+weight: 1
+why:
+  es: Se cita {ref}, pero ese ID no está definido en el documento.
+  en: "{ref} is cited, but that ID is not defined in the document."
+howToRefute:
+  es: Si el ID vive en otro documento, enlázalo con su ruta. Si cambió de nombre, corrige la cita.
+  en: If the ID lives in another document, link it with its path. If it was renamed, fix the citation.

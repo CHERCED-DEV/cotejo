@@ -1,0 +1,13 @@
+id: conflict.polarity
+family: polarity-conflict
+level: error
+kind: signal
+weight: 0.9
+params:
+  minContentWords: 3
+why:
+  es: Las mismas palabras aparecen afirmadas y negadas ({affirmed} frente a {negated}).
+  en: The same words appear affirmed and negated ({affirmed} versus {negated}).
+howToRefute:
+  es: Si una es la excepción de la otra, escribe la condición que las separa.
+  en: If one is the exception to the other, write the condition that separates them.

@@ -1,0 +1,13 @@
+id: language.vague-quantifier
+family: language
+level: note
+kind: signal
+weight: 0.5
+extends: existence
+tokens: vagueQuantifiers
+why:
+  es: «{term}» es una cantidad sin número.
+  en: «{term}» is a quantity without a number.
+howToRefute:
+  es: Si la cantidad importa para verificar, escribe el número o el rango.
+  en: If the quantity matters for verification, write the number or the range.

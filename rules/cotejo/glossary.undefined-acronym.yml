@@ -1,0 +1,11 @@
+id: glossary.undefined-acronym
+family: glossary
+level: warning
+kind: signal
+weight: 0.8
+why:
+  es: El acrónimo {acronym} se usa {occurrences} veces y no está definido.
+  en: Acronym {acronym} is used {occurrences} times and is not defined.
+howToRefute:
+  es: Defínelo en el glosario o la primera vez que aparece, con la forma «Nombre completo (SIGLA)».
+  en: Define it in the glossary or on first use, as «Full name (ACRONYM)».

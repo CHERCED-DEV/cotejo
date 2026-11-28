@@ -1,0 +1,11 @@
+id: ids.format
+family: ids
+level: note
+kind: signal
+weight: 0.5
+why:
+  es: "{id} usa {digits} dígitos y la mayoría de los {prefix} usa {expectedDigits}."
+  en: "{id} uses {digits} digits while most {prefix} IDs use {expectedDigits}."
+howToRefute:
+  es: Si el ancho distinto es intencional (otra familia de IDs), usa otro prefijo.
+  en: If the different width is intentional (another ID family), use another prefix.

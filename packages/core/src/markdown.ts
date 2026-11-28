@@ -4,14 +4,14 @@ import type { CotejoReport, Family, Lang, Severity } from './types.js'
 const cell = (s: string | number) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ')
 const SEVERITIES: Severity[] = ['error', 'warning', 'note']
 
-function fileOf(report: CotejoReport): string {
-  return report.findings.find((f) => f.evidence[0])?.evidence[0]?.file ?? 'spec.md'
+function fileOf(report: CotejoReport): string | null {
+  return report.findings.find((f) => f.evidence[0])?.evidence[0]?.file ?? null
 }
 
 export function toMarkdown(report: CotejoReport, lang: Lang): string {
   const file = fileOf(report)
   const out: string[] = []
-  out.push(`# ${t(lang, 'title', { file })}`, '')
+  out.push(`# ${file ? t(lang, 'title', { file }) : t(lang, 'titleNoFile')}`, '')
   out.push(`- ${t(lang, 'tool')}: cotejo ${report.tool.version} · ${t(lang, 'schema')} ${report.schemaVersion}`)
   out.push(`- ${t(lang, 'profile')}: ${report.profile ?? t(lang, 'noProfile')}`)
   out.push(`- ${t(lang, 'lang')}: ${report.lang} · ${t(lang, 'units')}: ${report.units}`)

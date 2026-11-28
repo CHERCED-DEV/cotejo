@@ -23,7 +23,7 @@ function locations(f: Finding, max = 3): string {
 }
 
 export function compactSummary(report: CotejoReport, lang: Lang): string {
-  const file = report.findings.find((f) => f.evidence[0])?.evidence[0]?.file ?? 'spec.md'
+  const file = report.findings.find((f) => f.evidence[0])?.evidence[0]?.file ?? '—'
   const lines: string[] = []
   lines.push(
     t(lang, 'compactHeader', {

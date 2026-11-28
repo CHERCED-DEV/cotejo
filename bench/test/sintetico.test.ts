@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { analyze } from 'cotejo-core'
+import { analyze, compactSummary, estimateTokens } from 'cotejo-core'
 import { ensureCorpus, pythonCommand, SEEDS } from '../corpus.js'
 import { evaluate, type Truth } from '../evaluate.js'
 
@@ -10,7 +10,8 @@ describe.skipIf(!python)('métrica con el corpus sintético (tres semillas)', ()
   for (const seed of SEEDS) {
     it(`semilla ${seed}: el generador reproduce sus huellas y C1 cumple SC-4701 a SC-4703`, () => {
       const corpus = ensureCorpus(seed)
-      const report = analyze({ text: readFileSync(corpus.spec, 'utf8'), path: 'spec-sintetica.md' })
+      const text = readFileSync(corpus.spec, 'utf8')
+      const report = analyze({ text, path: 'spec-sintetica.md' })
       const truth = JSON.parse(readFileSync(corpus.truth, 'utf8')) as Truth
       const s = evaluate(report, truth)
       for (const d of ['id_duplicado', 'referencia_rota', 'duplicado_exacto'] as const) {
@@ -22,6 +23,7 @@ describe.skipIf(!python)('métrica con el corpus sintético (tres semillas)', ()
         expect(s[d].recall ?? 0, d).toBeGreaterThanOrEqual(0.95)
       }
       expect(report.timingsMs.C1 ?? Infinity).toBeLessThan(5000)
+      expect(estimateTokens(compactSummary(report, 'es')) / estimateTokens(text), 'SC-4712').toBeLessThan(0.05)
     })
   }
 })

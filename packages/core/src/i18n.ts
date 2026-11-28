@@ -35,6 +35,7 @@ export const FAMILY_LABEL: Record<Lang, Record<Family, string>> = {
 export const TEXT: Record<Lang, Record<string, string>> = {
   es: {
     title: 'Cotejo: reporte de {file}',
+    titleNoFile: 'Cotejo: reporte',
     tool: 'Herramienta',
     schema: 'esquema',
     profile: 'Perfil',
@@ -63,6 +64,7 @@ export const TEXT: Record<Lang, Record<string, string>> = {
   },
   en: {
     title: 'Cotejo: report for {file}',
+    titleNoFile: 'Cotejo: report',
     tool: 'Tool',
     schema: 'schema',
     profile: 'Profile',

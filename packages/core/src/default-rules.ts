@@ -1492,6 +1492,7 @@ const RAW: RawRuleSet = {
         "over",
         "under",
         "via",
+        "per",
         "so",
         "such",
         "system"

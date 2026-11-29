@@ -77,6 +77,14 @@ describe('números sin unidad', () => {
     expect(f.map((x) => [x.evidence[0]?.unitId, x.components.number])).toEqual([['FR-0001', '300']])
   })
 
+  it('marca «800 per query» en inglés igual que «800 por consulta» en español', () => {
+    const es = run(reqs(['El tiempo de respuesta de la búsqueda DEBE ser de 800 por consulta.']))
+    const en = run(['# Spec', '', '## Requirements', '', '- **FR-001**: The search response time must be 800 per query.', ''].join('\n'))
+    expect([es.lang, en.lang]).toEqual(['es', 'en'])
+    expect(only(es, 'numbers.unitless-dimension').map((f) => f.components.number)).toEqual(['800'])
+    expect(only(en, 'numbers.unitless-dimension').map((f) => [f.evidence[0]?.unitId, f.components.number])).toEqual([['FR-001', '800']])
+  })
+
   it('no marca conteos con sustantivo ni rangos con unidad al final', () => {
     const r = run(reqs(['El tiempo de espera DEBE permitir 3 reintentos.', 'La ventana de mantenimiento DEBE durar de 5 a 10 minutos.']))
     expect(only(r, 'numbers.unitless-dimension')).toEqual([])

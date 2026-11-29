@@ -26,6 +26,31 @@ describe('IDs', () => {
     expect(only(run(text), 'ids.duplicate').map((f) => f.components.id).sort()).toEqual(['SC-0101', 'T0101'])
   })
 
+  it('una tabla de trazabilidad que repite IDs ya definidos los menciona, no los define', () => {
+    const text = [
+      '# Spec',
+      '',
+      '## Requisitos',
+      '',
+      '- **FR-0001**: El comprador DEBE ver la factura.',
+      '- **FR-0002**: El vendedor DEBE ver el pedido.',
+      '',
+      '## Trazabilidad',
+      '',
+      '| Requisito | Criterio | Estado |',
+      '|---|---|---|',
+      '| FR-0001 | SC-0001 | Hecho |',
+      '| FR-0001 | SC-0002 | Hecho |',
+      '| FR-0002 | SC-0003 | Pendiente |',
+      '| FR-0009 | SC-0004 | Pendiente |',
+      '',
+    ].join('\n')
+    const r = run(text)
+    expect(only(r, 'ids.duplicate')).toEqual([])
+    const unknown = only(r, 'references.unknown-id')
+    expect(unknown.map((f) => [f.components.ref, f.evidence[0]?.line])).toEqual([['FR-0009', 15]])
+  })
+
   it('no toma por definición una mención al inicio de un ítem numerado', () => {
     const text = '# Tareas\n\n- [ ] T0101 Escribir la prueba\n\n## Orden\n\n1. T0101 (la prueba) antes de todo.\n'
     expect(only(run(text), 'ids.duplicate')).toEqual([])

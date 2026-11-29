@@ -1,4 +1,4 @@
-import { parseMarkdown, type Inline, type Link, type Segment, type Span } from './parse.js'
+import { parseMarkdown, type Block, type Inline, type Link, type Segment, type Span } from './parse.js'
 import { fold } from './text.js'
 import type { Dictionary, SectionKey } from './types.js'
 
@@ -226,6 +226,38 @@ function detectLabel(inl: Inline, mode: 'item' | 'cell' | 'paragraph', checkbox 
   return { label, bodyStart: end + (sep ? sep[0].length : 0) }
 }
 
+function referenceTables(blocks: readonly Block[]): Set<number> {
+  const defined = new Set<string>()
+  const tables = new Map<number, Set<string>>()
+  for (const b of blocks) {
+    let label: string | undefined
+    if (b.kind === 'heading') label = detectLabel(b.inline, 'item')?.label
+    else if (b.kind === 'item') label = detectLabel(b.inline, 'item', b.checked !== null)?.label
+    else if (b.kind === 'paragraph') label = b.inline.text.trim().length > 0 ? detectLabel(b.inline, 'paragraph')?.label : undefined
+    else if (b.kind === 'row') {
+      const ids = tables.get(b.table)
+      if (!ids) {
+        tables.set(b.table, new Set())
+        continue
+      }
+      const first = b.cells[0]
+      const id = first ? detectLabel(first, 'cell')?.label : undefined
+      if (id) ids.add(id)
+      continue
+    }
+    if (label) defined.add(label)
+  }
+  const out = new Set<number>()
+  for (const [table, ids] of tables) {
+    if (ids.size === 0) continue
+    let known = 0
+    for (const id of ids) if (defined.has(id)) known++
+    if (known * 2 > ids.size) out.add(table)
+    else for (const id of ids) defined.add(id)
+  }
+  return out
+}
+
 function glossaryTerm(u: Unit, cells: readonly string[] | null): string | null {
   if (cells) {
     const first = (cells[0] ?? '').trim()
@@ -256,6 +288,7 @@ export function ingest(source: string, path: string, dicts: readonly Dictionary[
   const rowCells = new Map<number, string[]>()
   const sectionStack: number[] = []
   const seenTables = new Set<number>()
+  const mentionTables = referenceTables(parsed.blocks)
   const keyCount = new Map<string, number>()
 
   const currentSection = () => (sectionStack.length > 0 ? (sectionStack[sectionStack.length - 1] as number) : null)
@@ -355,7 +388,7 @@ export function ingest(source: string, path: string, dicts: readonly Dictionary[
       const cellsText = b.cells.map((c) => c.text)
       const firstCell = b.cells[0]
       const combined = concatInline(b.cells, ' | ')
-      const idx = addUnit(combined, 'row', firstCell ? 'cell' : null, b.line, b.col, b.line, b.parentItem, firstCell)
+      const idx = addUnit(combined, 'row', firstCell && !mentionTables.has(b.table) ? 'cell' : null, b.line, b.col, b.line, b.parentItem, firstCell)
       if (firstCell && (units[idx] as Unit).label) {
         const u = units[idx] as Unit
         u.bodyStart = firstCell.text.length + 3

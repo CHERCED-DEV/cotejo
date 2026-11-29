@@ -46,6 +46,22 @@ describe('lenguaje (diccionarios ES y EN)', () => {
     expect(only(r, 'language.loophole').map((f) => f.components.term)).toEqual(['where possible'])
   })
 
+  it('«how many» es una pregunta, no una cantidad vaga; «many» suelto sí lo es', () => {
+    const text = [
+      '# Spec',
+      '',
+      '## Requirements',
+      '',
+      '- **FR-001**: The dashboard must show how many orders are pending.',
+      '- **FR-002**: How many retries does the export allow?',
+      '- **FR-003**: The report must list many orders.',
+      '',
+    ].join('\n')
+    const r = run(text)
+    expect(r.lang).toBe('en')
+    expect(only(r, 'language.vague-quantifier').map((f) => [f.evidence[0]?.unitId, f.components.term])).toEqual([['FR-003', 'many']])
+  })
+
   it('da la línea exacta del término dentro de un párrafo de varias líneas', () => {
     const text = '# Spec\n\nPrimera línea del párrafo.\nSegunda línea con un término vago: rápido.\n'
     const f = only(run(text), 'language.vague')[0]

@@ -1401,7 +1401,7 @@ const RAW: RawRuleSet = {
       "vagueQuantifiers": [
         "several",
         "some",
-        "many",
+        "(?<!how )many",
         "few",
         "various",
         "numerous",

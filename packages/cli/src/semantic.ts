@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { DEFAULT_RULES, ingest, unitBody, type CotejoReport, type Finding, type Lang } from 'cotejo-core'
-import { nliRank, semanticCandidates, semanticFindings, transformersEmbedder, transformersNli, type FeatureExtractor, type NliScores, type SemanticUnit, type SequenceClassifier, type SequenceTokenizer } from 'cotejo-semantic'
+import { DEFAULT_RULES, ingest, unitBody, type CotejoReport, type Finding, type Lang, type ModelRef } from 'cotejo-core'
+import { nliRank, SEMANTIC_MODELS, semanticCandidates, semanticFindings, transformersEmbedder, transformersNli, type FeatureExtractor, type NliScores, type SemanticUnit, type SequenceClassifier, type SequenceTokenizer } from 'cotejo-semantic'
 import { UsageError } from './errors.js'
 
-export const EMBEDDING_MODEL = 'Xenova/multilingual-e5-small'
-export const NLI_MODELS: Record<Lang, string> = { es: 'Xenova/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7', en: 'Xenova/nli-deberta-v3-xsmall' }
+export const EMBEDDING_MODEL = SEMANTIC_MODELS.embeddings.id
+export const NLI_MODELS: Record<Lang, string> = { es: SEMANTIC_MODELS.nli.es.id, en: SEMANTIC_MODELS.nli.en.id }
 
 type Transformers = {
   env: { allowRemoteModels: boolean; allowLocalModels: boolean; localModelPath: string; cacheDir: string; backends?: { onnx?: { versions?: Record<string, string> } } }
@@ -15,12 +15,12 @@ type Transformers = {
   AutoModelForSequenceClassification: { from_pretrained: (id: string, options: { dtype: string }) => Promise<SequenceClassifier> }
 }
 
-function modelHash(dir: string, id: string): string {
+function modelHash(dir: string, id: string): string | null {
   const base = join(dir, ...id.split('/'), 'onnx')
-  if (!existsSync(base)) return 'desconocido'
+  if (!existsSync(base)) return null
   const files = readdirSync(base).filter((f) => f.endsWith('.onnx') && statSync(join(base, f)).isFile()).sort()
   const preferred = files.find((f) => f.includes('quantized')) ?? files[0]
-  return preferred ? createHash('sha256').update(readFileSync(join(base, preferred))).digest('hex') : 'desconocido'
+  return preferred ? createHash('sha256').update(readFileSync(join(base, preferred))).digest('hex') : null
 }
 
 export function semanticUnits(text: string, path: string, lang: Lang): SemanticUnit[] {
@@ -45,7 +45,7 @@ export function resolvedPairs(report: CotejoReport, units: readonly SemanticUnit
   return out
 }
 
-export async function runSemantic(text: string, path: string, report: CotejoReport, modelsDir: string | undefined): Promise<{ findings: Finding[]; models: Array<{ id: string; sha256: string }>; onnxRuntime: string | null; timings: { C2: number; C3: number } }> {
+export async function runSemantic(text: string, path: string, report: CotejoReport, modelsDir: string | undefined): Promise<{ findings: Finding[]; models: ModelRef[]; onnxRuntime: string | null; timings: { C2: number; C3: number } }> {
   if (!modelsDir) throw new UsageError('--semantica necesita --modelos <carpeta> con los modelos ya descargados; Cotejo no descarga nada al analizar')
   const dir = resolve(modelsDir)
   if (!existsSync(dir)) throw new UsageError(`no existe la carpeta de modelos: ${dir}`)
@@ -77,8 +77,8 @@ export async function runSemantic(text: string, path: string, report: CotejoRepo
   return {
     findings: semanticFindings(ranking, path, DEFAULT_RULES),
     models: [
-      { id: EMBEDDING_MODEL, sha256: modelHash(dir, EMBEDDING_MODEL) },
-      { id: nliId, sha256: modelHash(dir, nliId) },
+      { id: EMBEDDING_MODEL, sha256: modelHash(dir, EMBEDDING_MODEL), revision: null },
+      { id: nliId, sha256: modelHash(dir, nliId), revision: null },
     ],
     onnxRuntime: tf.env.backends?.onnx?.versions?.common ?? null,
     timings: { C2: c2, C3: c3 },

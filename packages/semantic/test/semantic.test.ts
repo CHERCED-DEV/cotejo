@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_RULES } from 'cotejo-core'
-import { lowercaseModals, nliRank, pairKey, semanticCandidates, semanticFindings, transformersEmbedder, transformersNli, type NliScores, type SemanticUnit } from 'cotejo-semantic'
+import { analyze, DEFAULT_RULES, mergeFindings, toMarkdown } from 'cotejo-core'
+import { lowercaseModals, nliRank, pairKey, SEMANTIC_MODELS, semanticCandidates, semanticFindings, transformersEmbedder, transformersNli, type NliScores, type SemanticUnit } from 'cotejo-semantic'
 import { bagEmbedder, ruleNli } from './doubles.js'
 
 const U = (key: string, text: string, line = 1): SemanticUnit => ({ id: key, key, text, line })
@@ -156,5 +156,47 @@ describe('adaptadores para Transformers.js, con dobles', () => {
     const [s] = await nli.classify([{ premise: 'a', hypothesis: 'b' }])
     expect(s?.contradiction).toBeGreaterThan(0.98)
     expect((s?.entailment ?? 0) + (s?.neutral ?? 0) + (s?.contradiction ?? 0)).toBeCloseTo(1, 6)
+  })
+})
+
+describe('modelos fijados por su revisión de Hugging Face', () => {
+  const SPEC = '# Spec\n\n- **FR-0001**: El comprador DEBE ver la factura.\n'
+  const tokenizer = (premises: string[]) => ({ n: premises.length })
+  const classifier = Object.assign(async (inputs: unknown) => ({ logits: { data: new Float32Array((inputs as { n: number }).n * 3), dims: [(inputs as { n: number }).n, 3] } }), {
+    config: { id2label: { '0': 'entailment', '1': 'neutral', '2': 'contradiction' } },
+  })
+
+  it('cada modelo de C2 y C3 queda fijado por un commit, con la variante int8 que se carga', () => {
+    const pins = [SEMANTIC_MODELS.embeddings, SEMANTIC_MODELS.nli.es, SEMANTIC_MODELS.nli.en]
+    expect(pins.map((p) => p.id)).toEqual(['Xenova/multilingual-e5-small', 'Xenova/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7', 'Xenova/nli-deberta-v3-xsmall'])
+    for (const p of pins) {
+      expect(p.revision).toMatch(/^[0-9a-f]{40}$/)
+      expect(p.dtype).toBe('q8')
+      expect(p.file).toBe('onnx/model_quantized.onnx')
+    }
+  })
+
+  it('sin sha256, como en el navegador, el reporte dice la revisión fijada y no «desconocido»', () => {
+    const { embeddings, nli } = SEMANTIC_MODELS
+    const fake = async (texts: string[]) => ({ data: new Float32Array(texts.length * 3), dims: [texts.length, 3] })
+    const embedder = transformersEmbedder(fake, embeddings.id, { revision: embeddings.revision })
+    const nliModel = transformersNli(tokenizer, classifier, nli.es.id, { revision: nli.es.revision })
+    expect([embedder.sha256, embedder.revision]).toEqual([undefined, embeddings.revision])
+    const report = mergeFindings(analyze({ text: SPEC, path: 'spec.md' }), { models: [embedder, nliModel] })
+    expect(report.reproducibility.models).toEqual([
+      { id: nli.es.id, sha256: null, revision: nli.es.revision },
+      { id: embeddings.id, sha256: null, revision: embeddings.revision },
+    ])
+    const es = toMarkdown(report, 'es')
+    expect(es).toContain(`${embeddings.id} (revisión \`${embeddings.revision.slice(0, 12)}\`)`)
+    expect(es).not.toContain('desconocido')
+    expect(toMarkdown(report, 'en')).toContain(`${nli.es.id} (revision \`${nli.es.revision.slice(0, 12)}\`)`)
+  })
+
+  it('con sha256, como en la CLI, el reporte lo sigue mostrando', () => {
+    const id = SEMANTIC_MODELS.embeddings.id
+    const report = mergeFindings(analyze({ text: SPEC, path: 'spec.md' }), { models: [{ id, sha256: 'ab'.repeat(32) }] })
+    expect(report.reproducibility.models).toEqual([{ id, sha256: 'ab'.repeat(32), revision: null }])
+    expect(toMarkdown(report, 'es')).toContain(`${id} (\`abababababab\`)`)
   })
 })

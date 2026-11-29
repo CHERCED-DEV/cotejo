@@ -120,8 +120,10 @@ toMarkdown(report, 'en')
 compactSummary(report, 'en')
 ```
 
-- **Contract:** the one in the "Núcleo" section of spec 047's plan, unchanged. It also exports what the layers and the
-  CLI use (`ingest`, `makeFinding`, `mergeFindings`, `fileLinkFindings`, `extendRuleSet`).
+- **Contract:** the one in the "Núcleo" section of spec 047's plan, with one change since 0.2.0: each model in
+  `reproducibility.models` carries `id`, `sha256` and `revision`, and the last two may be `null` (see "C2 and C3
+  layers"). It also exports what the layers and the CLI use (`ingest`, `makeFinding`, `mergeFindings`,
+  `fileLinkFindings`, `extendRuleSet`).
 - **Reproducible:** the same input and rules give the same `reportHash`, which excludes `timingsMs`. Scores are rounded
   to three decimals.
 - **Profiles:** `speckit`, `cherced` and `breve`. Without a profile, Cotejo tries to recognize it; if it does not
@@ -167,6 +169,37 @@ cotejo analyze spec.md --rules my-rules/
 
 `my-rules/` can change a rule's level (`id: language.vague` with `level: error`) or add terms (`lang: en` with
 `vague: [soon]`). After editing `rules/`, `npm run rules` regenerates `default-rules.ts`.
+
+## C2 and C3 layers: models pinned by revision
+
+`cotejo-semantic` neither downloads nor loads models: it works with the ones it receives already loaded.
+`SEMANTIC_MODELS` pins each one by its revision, the Hugging Face commit, and by the int8 variant that gets loaded
+(`dtype: 'q8'`, the `onnx/model_quantized.onnx` file):
+
+| Layer | Model | Revision | Size |
+|---|---|---|---|
+| C2 | `Xenova/multilingual-e5-small` | `761b726dd34fb83930e26aab4e9ac3899aa1fa78` | 118 MB |
+| C3 in Spanish | `Xenova/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7` | `0864ced79bf1ef851bfaf9dd9de0aa54d735d9d0` | 339 MB |
+| C3 in English | `Xenova/nli-deberta-v3-xsmall` | `2a4f614a701367a02d51389039afc998faeda637` | 87 MB |
+
+In the browser, the report states the revision, not the sha256. Transformers.js downloads the file and hands it to ONNX
+Runtime, so the page never holds the model's bytes. Computing the sha256 would mean downloading it a second time, or
+reading it back from the browser cache, which may be off, full or empty, and holding all of it in memory again to hash
+it. So each model is loaded with its revision and the adapter records it:
+
+```ts
+const { embeddings } = SEMANTIC_MODELS
+const extractor = await pipeline('feature-extraction', embeddings.id, { dtype: embeddings.dtype, revision: embeddings.revision })
+const embedder = transformersEmbedder(extractor, embeddings.id, { revision: embeddings.revision })
+```
+
+- **What the report keeps:** `mergeFindings` stores the `id`, `sha256: null` and the `revision` in
+  `reproducibility.models`, and the Markdown shows the revision instead of "unknown".
+- **Why it is enough:** a Hugging Face commit does not change, and the LFS pointer of each large file stores its
+  sha256. Whoever wants the hash reads it in the model's repo, at that revision, without downloading anything.
+- **In the CLI:** `--models` points to files already downloaded, so the CLI does compute the sha256 and leaves
+  `revision: null`, because it cannot know which commit they came from. To match the table, download them from that
+  revision (`https://huggingface.co/<model>/resolve/<revision>/<file>`).
 
 ## Measurement
 

@@ -120,8 +120,10 @@ toMarkdown(report, 'es')
 compactSummary(report, 'es')
 ```
 
-- **Contrato:** el de la sección «Núcleo» del plan de la 047, sin cambios. Además exporta lo que usan las capas y la
-  CLI (`ingest`, `makeFinding`, `mergeFindings`, `fileLinkFindings`, `extendRuleSet`).
+- **Contrato:** el de la sección «Núcleo» del plan de la 047, con un cambio desde la 0.2.0: cada modelo de
+  `reproducibility.models` trae `id`, `sha256` y `revision`, y los dos últimos pueden ser `null` (ver «Capas C2 y
+  C3»). Además exporta lo que usan las capas y la CLI (`ingest`, `makeFinding`, `mergeFindings`, `fileLinkFindings`,
+  `extendRuleSet`).
 - **Reproducible:** la misma entrada y las mismas reglas dan el mismo `reportHash`, que excluye `timingsMs`. Los
   puntajes se redondean a tres decimales.
 - **Perfiles:** `speckit`, `cherced` y `breve`. Sin perfil, Cotejo intenta reconocerlo; si no reconoce la plantilla,
@@ -166,6 +168,37 @@ cotejo analizar spec.md --reglas mis-reglas/
 
 `mis-reglas/` puede cambiar el nivel de una regla (`id: language.vague` con `level: error`) o sumar términos
 (`lang: es` con `vague: [pronto]`). Después de editar `rules/`, `npm run rules` regenera `default-rules.ts`.
+
+## Capas C2 y C3: modelos fijados por revisión
+
+`cotejo-semantic` no baja ni carga modelos: trabaja con los que recibe ya cargados. `SEMANTIC_MODELS` fija cada uno por
+su revisión, el commit de Hugging Face, y por la variante int8 que se carga (`dtype: 'q8'`, el archivo
+`onnx/model_quantized.onnx`):
+
+| Capa | Modelo | Revisión | Tamaño |
+|---|---|---|---|
+| C2 | `Xenova/multilingual-e5-small` | `761b726dd34fb83930e26aab4e9ac3899aa1fa78` | 118 MB |
+| C3 en español | `Xenova/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7` | `0864ced79bf1ef851bfaf9dd9de0aa54d735d9d0` | 339 MB |
+| C3 en inglés | `Xenova/nli-deberta-v3-xsmall` | `2a4f614a701367a02d51389039afc998faeda637` | 87 MB |
+
+En el navegador, el reporte dice la revisión y no el sha256. Transformers.js baja el archivo y se lo entrega a ONNX
+Runtime, así que la página nunca tiene los bytes del modelo. Calcular el sha256 pediría bajarlo una segunda vez, o
+releerlo de la caché del navegador, que puede estar apagada, llena o vacía, y tenerlo entero en memoria otra vez para
+hashearlo. Por eso cada modelo se carga con su revisión y el adaptador la anota:
+
+```ts
+const { embeddings } = SEMANTIC_MODELS
+const extractor = await pipeline('feature-extraction', embeddings.id, { dtype: embeddings.dtype, revision: embeddings.revision })
+const embedder = transformersEmbedder(extractor, embeddings.id, { revision: embeddings.revision })
+```
+
+- **Lo que queda en el reporte:** `mergeFindings` guarda en `reproducibility.models` el `id`, `sha256: null` y la
+  `revision`, y el Markdown muestra la revisión en lugar de «desconocido».
+- **Por qué alcanza:** un commit de Hugging Face no cambia, y el puntero LFS de cada archivo grande guarda su sha256.
+  Quien quiera el hash lo lee en el repo del modelo, en esa revisión, sin bajar nada.
+- **En la CLI:** `--modelos` apunta a archivos ya bajados, así que la CLI sí calcula el sha256 y deja `revision: null`,
+  porque no puede saber de qué commit salieron. Para que coincidan con la tabla, bájalos de esa revisión
+  (`https://huggingface.co/<modelo>/resolve/<revisión>/<archivo>`).
 
 ## Medición
 

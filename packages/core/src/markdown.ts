@@ -1,8 +1,13 @@
 import { FAMILY_LABEL, SEVERITY_LABEL, t } from './i18n.js'
-import type { CotejoReport, Family, Lang, Severity } from './types.js'
+import type { CotejoReport, Family, Lang, ModelRef, Severity } from './types.js'
 
 const cell = (s: string | number) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ')
 const SEVERITIES: Severity[] = ['error', 'warning', 'note']
+
+function modelPin(m: ModelRef, lang: Lang): string {
+  const parts = [m.sha256 ? `\`${m.sha256.slice(0, 12)}\`` : null, m.revision ? `${t(lang, 'revision')} \`${m.revision.slice(0, 12)}\`` : null].filter((p): p is string => p !== null)
+  return parts.length > 0 ? parts.join(', ') : t(lang, 'noModelPin')
+}
 
 function fileOf(report: CotejoReport): string | null {
   return report.findings.find((f) => f.evidence[0])?.evidence[0]?.file ?? null
@@ -17,7 +22,7 @@ export function toMarkdown(report: CotejoReport, lang: Lang): string {
   out.push(`- ${t(lang, 'lang')}: ${report.lang} · ${t(lang, 'units')}: ${report.units}`)
   out.push(`- ${t(lang, 'input')}: \`${report.reproducibility.inputHash}\` · ${t(lang, 'config')}: \`${report.reproducibility.configHash}\``)
   const models = report.reproducibility.models
-  out.push(`- ${t(lang, 'models')}: ${models.length === 0 ? t(lang, 'noModels') : models.map((m) => `${m.id} (\`${m.sha256.slice(0, 12)}\`)`).join(', ')}${report.reproducibility.onnxRuntime ? ` · ONNX Runtime ${report.reproducibility.onnxRuntime}` : ''}`)
+  out.push(`- ${t(lang, 'models')}: ${models.length === 0 ? t(lang, 'noModels') : models.map((m) => `${m.id} (${modelPin(m, lang)})`).join(', ')}${report.reproducibility.onnxRuntime ? ` · ONNX Runtime ${report.reproducibility.onnxRuntime}` : ''}`)
   const timings = Object.entries(report.timingsMs)
     .filter(([, v]) => v !== null)
     .map(([k, v]) => `${k} ${v} ms`)

@@ -1,11 +1,12 @@
+import { modelSource, type ModelSource } from './models.js'
 import type { Embedder, NliModel, NliScores } from './types.js'
 
 export type FeatureExtractor = (texts: string[], options: { pooling: 'mean'; normalize: boolean }) => Promise<{ data: ArrayLike<number>; dims: readonly number[] }>
 
-export function transformersEmbedder(extractor: FeatureExtractor, id: string, sha256?: string): Embedder {
+export function transformersEmbedder(extractor: FeatureExtractor, id: string, source?: string | ModelSource): Embedder {
   return {
     id,
-    ...(sha256 ? { sha256 } : {}),
+    ...modelSource(source),
     async embed(texts) {
       const out = await extractor([...texts], { pooling: 'mean', normalize: true })
       const dim = out.dims[out.dims.length - 1] as number
@@ -24,7 +25,7 @@ function softmax(row: readonly number[]): number[] {
   return ex.map((x) => x / sum)
 }
 
-export function transformersNli(tokenizer: SequenceTokenizer, model: SequenceClassifier, id: string, sha256?: string): NliModel {
+export function transformersNli(tokenizer: SequenceTokenizer, model: SequenceClassifier, id: string, source?: string | ModelSource): NliModel {
   const labels = Object.fromEntries(Object.entries(model.config.id2label).map(([i, l]) => [l.toLowerCase(), Number(i)]))
   const idx = (name: string) => {
     const v = labels[name]
@@ -36,7 +37,7 @@ export function transformersNli(tokenizer: SequenceTokenizer, model: SequenceCla
   const con = idx('contradiction')
   return {
     id,
-    ...(sha256 ? { sha256 } : {}),
+    ...modelSource(source),
     async classify(pairs) {
       const enc = tokenizer(
         pairs.map((p) => p.premise),

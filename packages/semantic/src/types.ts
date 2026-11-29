@@ -3,6 +3,7 @@ export type Vector = ArrayLike<number>
 export type Embedder = {
   id: string
   sha256?: string
+  revision?: string
   embed(texts: readonly string[]): Promise<Vector[]>
 }
 
@@ -12,6 +13,7 @@ export type NliPair = { premise: string; hypothesis: string }
 export type NliModel = {
   id: string
   sha256?: string
+  revision?: string
   classify(pairs: readonly NliPair[]): Promise<NliScores[]>
 }
 

@@ -8,6 +8,7 @@ export type {
   Finding,
   Lang,
   Layer,
+  ModelRef,
   Profile,
   RuleDefinition,
   RuleParam,

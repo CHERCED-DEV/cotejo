@@ -15,6 +15,8 @@ export type Family =
   | 'polarity-conflict'
   | 'coverage'
 
+export type ModelRef = { id: string; sha256: string | null; revision: string | null }
+
 export type Evidence = { file: string; line: number; column: number; unitId: string | null; fragment: string }
 
 export type Finding = {
@@ -39,7 +41,7 @@ export type CotejoReport = {
   units: number
   findings: Finding[]
   counts: Record<Severity, number>
-  reproducibility: { configHash: string; inputHash: string; models: Array<{ id: string; sha256: string }>; onnxRuntime: string | null }
+  reproducibility: { configHash: string; inputHash: string; models: ModelRef[]; onnxRuntime: string | null }
   timingsMs: Record<Layer, number | null>
 }
 

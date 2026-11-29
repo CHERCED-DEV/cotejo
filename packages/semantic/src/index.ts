@@ -2,4 +2,5 @@ export type { Candidate, CandidateOptions, Embedder, NliCuts, NliModel, NliOptio
 export { semanticCandidates, pairKey } from './candidates.js'
 export { nliRank, lowercaseModals, lexicalOverlap, limitNeighbors } from './nli.js'
 export { semanticFindings, type SemanticFindingOptions } from './findings.js'
+export { SEMANTIC_MODELS, type ModelPin, type ModelSource } from './models.js'
 export { transformersEmbedder, transformersNli, type FeatureExtractor, type SequenceClassifier, type SequenceTokenizer } from './adapters.js'

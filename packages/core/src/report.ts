@@ -6,7 +6,7 @@ import { detectProfile } from './profiles.js'
 import { runRules } from './rules/index.js'
 import { sha256Hex } from './sha256.js'
 import { detectLang } from './text.js'
-import type { AnalyzeInput, AnalyzeOptions, CotejoReport, Finding, Lang, Layer, Profile, RuleSet } from './types.js'
+import type { AnalyzeInput, AnalyzeOptions, CotejoReport, Finding, Lang, Layer, ModelRef, Profile, RuleSet } from './types.js'
 import { CORE_VERSION } from './version.js'
 
 const now = (): number => {
@@ -68,7 +68,7 @@ export function reportHash(report: CotejoReport): string {
 
 export type MergeExtras = {
   findings?: readonly Finding[]
-  models?: ReadonlyArray<{ id: string; sha256: string }>
+  models?: ReadonlyArray<{ id: string; sha256?: string | null; revision?: string | null }>
   onnxRuntime?: string | null
   timingsMs?: Partial<Record<Layer, number | null>>
   baseline?: readonly string[]
@@ -78,7 +78,7 @@ export function mergeFindings(report: CotejoReport, extras: MergeExtras): Cotejo
   const baseline = new Set(extras.baseline ?? [])
   const all = [...report.findings, ...(extras.findings ?? []).filter((f) => !baseline.has(f.fingerprint))]
   const findings = finalizeFindings(all)
-  const models = [...report.reproducibility.models, ...(extras.models ?? [])]
+  const models: ModelRef[] = [...report.reproducibility.models, ...(extras.models ?? []).map((m) => ({ id: m.id, sha256: m.sha256 ?? null, revision: m.revision ?? null }))]
   const uniqueModels = [...new Map(models.map((m) => [m.id, m])).values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
   const timings = { ...report.timingsMs }
   for (const [k, v] of Object.entries(extras.timingsMs ?? {}) as Array<[Layer, number | null]>) timings[k] = v === null ? null : round3(v)

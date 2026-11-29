@@ -71,3 +71,5 @@ export function dedupeByUnit(refs: readonly EvidenceRef[]): EvidenceRef[] {
 }
 
 export const MAX_EVIDENCE = 50
+
+export const unitPairKey = (a: number, b: number): string => (a < b ? `${a}|${b}` : `${b}|${a}`)

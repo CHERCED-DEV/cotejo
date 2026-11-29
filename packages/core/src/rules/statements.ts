@@ -1,7 +1,7 @@
 import type { DocModel, Unit } from '../ingest.js'
 import { parseNumber, sentenceSpans, tokenize, type LexiconSets, type Token } from '../text.js'
 import type { Lang } from '../types.js'
-import { MAX_EVIDENCE, type EvidenceRef, type RuleContext } from './context.js'
+import { MAX_EVIDENCE, unitPairKey, type EvidenceRef, type RuleContext } from './context.js'
 
 export type Quantity = { raw: string; value: number; unit: string | null; dimension: string | null; normalized: number; offset: number; label: boolean }
 
@@ -97,7 +97,8 @@ function previousWord(tokens: readonly Token[], i: number): string | null {
 
 const fmt = (n: number) => String(Math.round(n * 1e6) / 1e6)
 
-export function statementRules(ctx: RuleContext, statements: readonly Statement[]): void {
+export function statementRules(ctx: RuleContext, statements: readonly Statement[]): Set<string> {
+  const valuePairs = new Set<string>()
   const valueRule = ctx.rule('conflict.value')
   const mixedRule = ctx.rule('numbers.mixed-units')
   if (valueRule || mixedRule) {
@@ -122,7 +123,9 @@ export function statementRules(ctx: RuleContext, statements: readonly Statement[
         tuples.set(key, [...(tuples.get(key) ?? []), s])
       }
       if (tuples.size >= 2 && valueRule) {
-        const values = [...tuples.values()].map((ss) => describe(ss[0] as Statement)).join(' | ')
+        const variants = [...tuples.values()]
+        for (let x = 0; x < variants.length; x++) for (let y = x + 1; y < variants.length; y++) for (const s of variants[x] as Statement[]) for (const t of variants[y] as Statement[]) valuePairs.add(unitPairKey(s.unit, t.unit))
+        const values = variants.map((ss) => describe(ss[0] as Statement)).join(' | ')
         const refs: EvidenceRef[] = members.slice(0, MAX_EVIDENCE).map((s) => ({ unit: s.unit, offset: s.offset }))
         ctx.emit(
           valueRule,
@@ -189,6 +192,7 @@ export function statementRules(ctx: RuleContext, statements: readonly Statement[
       }
     }
   }
+  return valuePairs
 }
 
 const CLAUSE_BREAK = new Set([',', ';', ':', '(', ')', '—', '–', '[', ']'])

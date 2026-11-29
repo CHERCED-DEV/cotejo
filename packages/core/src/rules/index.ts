@@ -22,8 +22,8 @@ export function runRules(doc: DocModel, rules: RuleSet, lang: Lang, profile: Pro
   referenceRules(ctx)
   glossaryRules(ctx)
   languageRules(ctx)
-  statementRules(ctx, buildStatements(doc, ctx.lex, lang))
-  duplicateRules(ctx)
+  const valueConflicts = statementRules(ctx, buildStatements(doc, ctx.lex, lang))
+  duplicateRules(ctx, valueConflicts)
   coverageRules(ctx)
   return ctx.findings
 }

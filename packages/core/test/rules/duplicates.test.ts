@@ -32,6 +32,14 @@ describe('duplicados', () => {
     expect(f[0]?.evidence.map((e) => e.unitId)).toEqual(['FR-0001', 'FR-0002'])
   })
 
+  it('cuando el par es una contradicción de valor, esa manda y el casi duplicado no sale (2 s frente a 2500 ms)', () => {
+    const r = run(reqs(['La pasarela DEBE autorizar cada pago con tarjeta en 2 s.', 'La pasarela DEBE autorizar cada pago con tarjeta en 2500 ms.']))
+    const value = only(r, 'conflict.value')
+    expect(value).toHaveLength(1)
+    expect(value[0]?.evidence.map((e) => e.unitId)).toEqual(['FR-0001', 'FR-0002'])
+    expect(only(r, 'duplicates.near-exact')).toEqual([])
+  })
+
   it('no llama casi duplicado a lo que solo cambia de número, de ID o de negación', () => {
     const r = run(
       reqs([

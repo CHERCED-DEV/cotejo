@@ -1,6 +1,6 @@
 import type { Unit } from '../ingest.js'
 import { tokenize, type LexiconSets } from '../text.js'
-import { MAX_EVIDENCE, type RuleContext } from './context.js'
+import { MAX_EVIDENCE, unitPairKey, type RuleContext } from './context.js'
 
 const NON_WORD = /[^\p{L}\p{N}_]+/gu
 const ID_LIKE = /(?<![\p{L}\p{N}_])(?:[a-z][a-z0-9]{0,7}-\d+(?:\.\d+)*[a-z]?|[a-z]{1,4}\d{2,}[a-z]?)(?![\p{L}\p{N}_])/gu
@@ -79,7 +79,7 @@ function groupBy(items: ReadonlyArray<{ u: Unit; norm: string; skel: string }>, 
   return out
 }
 
-export function duplicateRules(ctx: RuleContext): void {
+export function duplicateRules(ctx: RuleContext, valueConflicts: ReadonlySet<string> = new Set()): void {
   const { doc } = ctx
   const exact = ctx.rule('duplicates.exact')
   const near = ctx.rule('duplicates.near-exact')
@@ -180,6 +180,7 @@ export function duplicateRules(ctx: RuleContext): void {
     const ua = a.units[0] as Unit
     const ub = b.units[0] as Unit
     if (differenceIsTrivial(a.norm, b.norm, ctx.lex)) continue
+    if (valueConflicts.has(unitPairKey(ua.index, ub.index))) continue
     const [first, second] = ua.index < ub.index ? [ua, ub] : [ub, ua]
     ctx.emit(
       near,

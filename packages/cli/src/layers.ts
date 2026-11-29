@@ -4,6 +4,7 @@ import { DEFAULT_RULES, ingest, mergeFindings, unitBody, type CotejoReport } fro
 import { buildIndex, loadIndex, possiblyImplemented, traceFindings, type LoadedIndex, type TraceUnit } from 'cotejo-trace'
 import { flag, type ParsedArgs } from './args.js'
 import type { FileAnalysis } from './analyze-file.js'
+import { localDay } from './dates.js'
 import { UsageError } from './errors.js'
 import type { Io } from './main.js'
 import { resolveInsideRoot, toPosix } from './paths.js'
@@ -85,7 +86,7 @@ export async function indexCommand(args: ParsedArgs, io: Io, root: string): Prom
   const out = flag(args, 'archivo')
   if (!out) throw new UsageError('falta --archivo <indice.json>')
   const repoDir = resolveInsideRoot(root, repo, io.cwd)
-  const index = indexRepo(repoDir, args, io.now().toISOString().slice(0, 10))
+  const index = indexRepo(repoDir, args, localDay(io.now(), io.env.TZ))
   const target = resolveInsideRoot(root, out, io.cwd)
   mkdirSync(dirname(target), { recursive: true })
   writeFileSync(target, `${JSON.stringify(index)}\n`)

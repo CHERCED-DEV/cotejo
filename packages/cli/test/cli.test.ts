@@ -34,10 +34,10 @@ Prueba la CLI.
 let root: string
 let outside: string
 
-function io(cwd = root) {
+function io(cwd = root, extra: Partial<Io> = {}) {
   const out: string[] = []
   const err: string[] = []
-  const value: Io = { cwd, stdout: (s) => out.push(s), stderr: (s) => err.push(s), now: () => new Date('2026-11-27T12:00:00Z'), env: { COTEJO_QUIEN: 'prueba' } }
+  const value: Io = { cwd, stdout: (s) => out.push(s), stderr: (s) => err.push(s), now: () => new Date('2026-11-27T12:00:00Z'), env: { COTEJO_QUIEN: 'prueba', TZ: 'America/Bogota' }, ...extra }
   return { io: value, out: () => out.join(''), err: () => err.join('') }
 }
 
@@ -211,6 +211,19 @@ describe('cotejo analizar --repo e indexar (capa C4)', () => {
     await main(['analizar', 'specs/traza.md', '--indice', 'out/indice.json', '--falla-con', 'nunca'], viaIndex.io)
     expect(JSON.parse(viaIndex.out()).findings.filter((f: { rule: string }) => f.rule === 'trace.possibly-implemented')).toHaveLength(1)
     rmSync(join(root, '.gitignore'))
+  })
+
+  it('indexar y la línea base fechan con el día local de quien corre, no con el de UTC', async () => {
+    const night = new Date('2026-11-28T03:30:00Z')
+    const at = (tz: string) => io(root, { now: () => night, env: { COTEJO_QUIEN: 'prueba', TZ: tz } })
+    expect(await main(['indexar', '--repo', 'specs', '--archivo', 'out/bogota.json'], at('America/Bogota').io)).toBe(0)
+    expect(JSON.parse(readFileSync(join(root, 'out', 'bogota.json'), 'utf8')).generatedAt).toBe('2026-11-27')
+    expect(await main(['indexar', '--repo', 'specs', '--archivo', 'out/tokio.json'], at('Asia/Tokyo').io)).toBe(0)
+    expect(JSON.parse(readFileSync(join(root, 'out', 'tokio.json'), 'utf8')).generatedAt).toBe('2026-11-28')
+    expect(await main(['linea-base', 'crear', 'specs/spec.md', '--linea-base', 'out/base.json'], at('America/Bogota').io)).toBe(0)
+    const entries = JSON.parse(readFileSync(join(root, 'out', 'base.json'), 'utf8')).entries as Array<{ at: string }>
+    expect(entries.length).toBeGreaterThan(0)
+    expect(new Set(entries.map((e) => e.at))).toEqual(new Set(['2026-11-27']))
   })
 
   it('rechaza --repo fuera de la raíz', async () => {

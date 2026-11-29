@@ -4,6 +4,7 @@ import { compactSummary, CORE_VERSION, toMarkdown, type CotejoReport, type Lang,
 import { flag, parseArgs, type ParsedArgs } from './args.js'
 import { analyzeFile, combineSarif, type FileAnalysis } from './analyze-file.js'
 import { DEFAULT_BASELINE, entriesFor, fingerprints, readBaseline, writeBaseline, type BaselineStatus } from './baseline.js'
+import { localDay } from './dates.js'
 import { OutsideRootError, resolveInsideRoot } from './paths.js'
 import { loadRules } from './rules.js'
 import { UsageError } from './errors.js'
@@ -115,7 +116,7 @@ function baselineCommand(args: ParsedArgs, io: Io): number {
   const file = readBaseline(ctx.baselinePath)
   const by = flag(args, 'quien') ?? io.env.COTEJO_QUIEN ?? io.env.USER ?? io.env.USERNAME ?? 'desconocido'
   const note = flag(args, 'motivo') ?? null
-  const at = io.now().toISOString().slice(0, 10)
+  const at = localDay(io.now(), io.env.TZ)
   const opts = { root: ctx.root, ...(ctx.profile ? { profile: ctx.profile } : {}), ...(ctx.lang ? { lang: ctx.lang } : {}), ...(ctx.rules ? { rules: ctx.rules } : {}) }
   if (sub === 'listar' || sub === 'list') {
     for (const e of file.entries) io.stdout(`${e.status}\t${e.fingerprint.slice(0, 16)}\t${e.rule}\t${e.file}${e.unitId ? ` ${e.unitId}` : ''}\t${e.by} ${e.at}${e.note ? `\t${e.note}` : ''}\n`)

@@ -14,7 +14,7 @@ tokens, and finds five kinds of defects:
 Every finding carries its evidence (file, line, id and original fragment), a broken-down score, why it is a problem
 and how to refute it.
 
-**Status:** version 0.1.0. Each release carries the `cotejo-core`, `cotejo-semantic` and `cotejo-trace` tarballs,
+**Status:** version 0.2.0. Each release carries the `cotejo-core`, `cotejo-semantic` and `cotejo-trace` tarballs,
 which install by URL. There is no npm package, so the CLI, the Action and the MCP server run from this repository.
 
 ## What it checks
@@ -91,7 +91,7 @@ jobs:
 
 It reviews only the specs that change in the PR, uploads the SARIF to code scanning and GitHub annotates the lines. In
 a fork without code scanning permission it keeps the SARIF and the Markdown as an artifact and the summary in the log.
-Pin a tag (`@v0.1.0`) or a SHA instead of `main`.
+Pin a tag (`@v0.2.0`) or a SHA instead of `main`.
 
 ### Agents: Claude Code skill and MCP server
 
@@ -132,7 +132,7 @@ compactSummary(report, 'en')
   is worth 0.7; a value conflict, 0.95). The weights live in the rules.
 - **Install without npm:** each release carries `cotejo-core-<version>.tgz` and its `SHA256SUMS`. It installs by URL,
   with its hash in the lockfile:
-  `npm install https://github.com/CHERCED-DEV/cotejo/releases/download/v0.1.0/cotejo-core-0.1.0.tgz`. Locally it comes
+  `npm install https://github.com/CHERCED-DEV/cotejo/releases/download/v0.2.0/cotejo-core-0.2.0.tgz`. Locally it comes
   from `npm run pack:release`, in `dist-release/`.
 
 ### The `breve` profile
@@ -236,9 +236,9 @@ byte for byte. Each spec has about 10,000 lines and 2,170 requirements.
 
 | Seed | Lines | C1 cold | C1 warm (median) | CPU cold | Peak RSS | Same hash (5 runs and another process) |
 |---|---|---|---|---|---|---|
-| 14 | 9,991 | 966 ms | 760 ms | 1,641 ms | 339 MB | yes |
-| 41 | 9,996 | 694 ms | 613 ms | 1,454 ms | 358 MB | yes |
-| 47 | 10,019 | 709 ms | 628 ms | 1,453 ms | 351 MB | yes |
+| 14 | 9,991 | 745 ms | 653 ms | 1,407 ms | 333 MB | yes |
+| 41 | 9,996 | 784 ms | 705 ms | 1,391 ms | 334 MB | yes |
+| 47 | 10,019 | 997 ms | 733 ms | 1,626 ms | 336 MB | yes |
 
 SC-4707's target for C1 is 1 s or less for 10,000 lines. Spec 014's spike measured 0.23 s of CPU with simpler rules and
 no Markdown parser.
@@ -273,6 +273,24 @@ Twenty portfolio requirements (ten exist and ten do not, from spec 014's measure
 - **C2 and C3 with real models** (`multilingual-e5-small`, `mDeBERTa-v3-base-xnli` and `nli-deberta-v3-xsmall`): the
   code and its tests with doubles are in place; the models were not downloaded on this machine. The reference numbers
   are those of spec 014's spike.
+
+## Changes
+
+### 0.2.0
+
+Six fixes that came up while using 0.1.0 inside the portfolio, each with its regression test:
+
+- in English, "how many" is a question and is no longer flagged as a vague quantity;
+- "800 per query" is flagged as a number with no unit in English, as it is in Spanish;
+- a table that repeats IDs already defined mentions them and does not define them again;
+- when a pair is a value conflict, that finding wins and the near-duplicate one is not reported;
+- `cotejo indexar` dates the index with the local day of whoever generates it, not with the UTC one;
+- each model of the semantic layers is pinned by its revision, and the report states it instead of "unknown".
+
+### 0.1.0
+
+The first release: the deterministic core, the optional semantic layers, traceability, the CLI, the Action, the MCP
+server and the skill.
 
 ## Development
 

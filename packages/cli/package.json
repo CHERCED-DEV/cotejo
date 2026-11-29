@@ -1,6 +1,6 @@
 {
   "name": "cotejo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "CLI de Cotejo: cotejo analizar spec.md --repo ../app --salida sarif",
   "license": "MIT",
   "author": "Camilo Hernandez",
@@ -33,9 +33,9 @@
     "cotejo": "./dist/bin.js"
   },
   "dependencies": {
-    "cotejo-core": "0.1.0",
-    "cotejo-semantic": "0.1.0",
-    "cotejo-trace": "0.1.0",
+    "cotejo-core": "0.2.0",
+    "cotejo-semantic": "0.2.0",
+    "cotejo-trace": "0.2.0",
     "minisearch": "7.2.0",
     "yaml": "2.9.1"
   },

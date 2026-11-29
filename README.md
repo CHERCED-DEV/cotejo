@@ -14,7 +14,7 @@ encuentra cinco fallas:
 Cada hallazgo trae su evidencia (archivo, línea, id y fragmento original), su puntaje desglosado, por qué es un
 problema y cómo refutarlo.
 
-**Estado:** versión 0.1.0. Cada release trae los tarballs de `cotejo-core`, `cotejo-semantic` y `cotejo-trace`, que se
+**Estado:** versión 0.2.0. Cada release trae los tarballs de `cotejo-core`, `cotejo-semantic` y `cotejo-trace`, que se
 instalan por URL. No hay paquete en npm, así que la CLI, la Action y el servidor MCP corren desde este repo.
 
 ## Qué revisa
@@ -91,7 +91,7 @@ jobs:
 
 Revisa solo las specs que cambian en el PR, sube el SARIF a code scanning y GitHub anota las líneas. En un fork sin
 permiso de code scanning deja el SARIF y el Markdown como artefacto y el resumen en el log. Conviene fijar una
-etiqueta (`@v0.1.0`) o un SHA en lugar de `main`.
+etiqueta (`@v0.2.0`) o un SHA en lugar de `main`.
 
 ### Agentes: skill de Claude Code y servidor MCP
 
@@ -131,7 +131,7 @@ compactSummary(report, 'es')
 - **Puntaje:** 1,0 si el hallazgo es un hecho (un ID no existe) y un peso fijo si es un indicio (un término vago vale
   0,7; una contradicción de valor, 0,95). Los pesos viven en las reglas.
 - **Instalación sin npm:** cada release trae `cotejo-core-<versión>.tgz` y su `SHA256SUMS`. Se instala por URL, con su
-  hash en el lock: `npm install https://github.com/CHERCED-DEV/cotejo/releases/download/v0.1.0/cotejo-core-0.1.0.tgz`.
+  hash en el lock: `npm install https://github.com/CHERCED-DEV/cotejo/releases/download/v0.2.0/cotejo-core-0.2.0.tgz`.
   En local sale de `npm run pack:release`, en `dist-release/`.
 
 ### Perfil `breve`
@@ -237,9 +237,9 @@ medición de la 014. Cada spec tiene unas 10.000 líneas y 2.170 requisitos.
 
 | Semilla | Líneas | C1 en frío | C1 en caliente (mediana) | CPU en frío | RSS pico | Mismo hash (5 corridas y otro proceso) |
 |---|---|---|---|---|---|---|
-| 14 | 9.991 | 966 ms | 760 ms | 1.641 ms | 339 MB | sí |
-| 41 | 9.996 | 694 ms | 613 ms | 1.454 ms | 358 MB | sí |
-| 47 | 10.019 | 709 ms | 628 ms | 1.453 ms | 351 MB | sí |
+| 14 | 9.991 | 745 ms | 653 ms | 1.407 ms | 333 MB | sí |
+| 41 | 9.996 | 784 ms | 705 ms | 1.391 ms | 334 MB | sí |
+| 47 | 10.019 | 997 ms | 733 ms | 1.626 ms | 336 MB | sí |
 
 La meta de SC-4707 para C1 es 1 s o menos con 10.000 líneas. El spike de la 014 midió 0,23 s de CPU con reglas más
 simples y sin parser de Markdown.
@@ -274,6 +274,24 @@ Veinte requisitos del portafolio (diez existen y diez no, de la medición de la 
 - **Capas C2 y C3 con modelos reales** (`multilingual-e5-small`, `mDeBERTa-v3-base-xnli` y `nli-deberta-v3-xsmall`):
   el código y sus pruebas con dobles están; los modelos no se descargaron en esta máquina. Las cifras de referencia son
   las del spike de la 014.
+
+## Cambios
+
+### 0.2.0
+
+Seis arreglos que salieron al usar la 0.1.0 dentro del portafolio, cada uno con su prueba de regresión:
+
+- en inglés, «how many» es una pregunta y ya no sale como cantidad vaga;
+- «800 per query» sale como número sin unidad en inglés, igual que en español;
+- una tabla que repite IDs ya definidos los menciona y no los define otra vez;
+- cuando un par es una contradicción de valor, ese hallazgo manda y el de casi duplicado no sale;
+- `cotejo indexar` fecha el índice con el día local de quien lo genera, no con el de UTC;
+- cada modelo de las capas semánticas va fijado por su revisión, y el reporte la dice en vez de «desconocido».
+
+### 0.1.0
+
+El primer release: el núcleo determinista, las capas semánticas opcionales, la trazabilidad, la CLI, la Action, el
+servidor MCP y la skill.
 
 ## Desarrollo
 

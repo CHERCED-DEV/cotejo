@@ -100,6 +100,27 @@ describe('detalle de implementación en la spec (structure.implementation-detail
     expect(only(run(text), DETAIL)).toEqual([])
   })
 
+  it('no marca en inglés una ruta sin línea, un puerto, un bloque de TypeScript ni el cierre', () => {
+    const text = english(
+      [
+        '## Requirements',
+        '',
+        '- **FR-6101** The contract lives in `lib/ai/providers/port.ts` and answers on http://localhost:3000 at 10:30.',
+        '',
+        '```ts',
+        'export const limit = 3',
+        '```',
+        '',
+        '## How it turned out',
+        '',
+        'It was checked with `npm test` and `src/app.ts:10`.',
+      ].join('\n'),
+    )
+    const r = run(text)
+    expect(r.lang).toBe('en')
+    expect(only(r, DETAIL)).toEqual([])
+  })
+
   it('no corre sin un perfil reconocido, como en un plan o un README', () => {
     const r = run('# Notas\n\nPrimero `npm ci` y luego `lib/a.ts:3`.\n\n```bash\nnpm test\n```\n')
     expect(r.profile).toBeNull()
@@ -137,6 +158,12 @@ describe('«No incluye» obligatorio y nunca vacío (structure.excludes-required
   it('avisa en inglés cuando falta', () => {
     const r = run(english('## Requirements\n\n- **FR-6101** The operator must export the orders.', ''))
     expect(only(r, EXCLUDES).map((x) => x.why.en)).toEqual(['The «Out of scope» section is missing: the spec does not say what this delivery leaves out, and what is not ruled out in writing ends up in.'])
+  })
+
+  it('no dice nada en inglés con contenido real, aunque empiece con «None»', () => {
+    const r = run(english('## Requirements\n\n- **FR-6101** The operator must export the orders.', '## Out of Scope\n\n- None of the payment flows: they belong to spec 062.\n'))
+    expect(r.lang).toBe('en')
+    expect(only(r, EXCLUDES)).toEqual([])
   })
 
   it('no dice nada con contenido real, con un segundo «No incluye» vacío ni con un pendiente marcado aparte', () => {

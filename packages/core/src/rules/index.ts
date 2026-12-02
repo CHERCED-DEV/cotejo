@@ -2,6 +2,7 @@ import type { DocModel } from '../ingest.js'
 import type { Finding, Lang, Profile, RuleSet } from '../types.js'
 import { createContext } from './context.js'
 import { coverageRules } from './coverage.js'
+import { craftRules } from './craft.js'
 import { duplicateRules } from './duplicates.js'
 import { glossaryRules } from './glossary.js'
 import { idRules } from './ids.js'
@@ -25,5 +26,6 @@ export function runRules(doc: DocModel, rules: RuleSet, lang: Lang, profile: Pro
   const valueConflicts = statementRules(ctx, buildStatements(doc, ctx.lex, lang))
   duplicateRules(ctx, valueConflicts)
   coverageRules(ctx)
+  craftRules(ctx)
   return ctx.findings
 }

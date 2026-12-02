@@ -316,6 +316,13 @@ defaultMarkers:
   - default
   - by default
   - defaults to
+fileColumns:
+  - file
+  - files
+  - path
+  - paths
+  - folder
+  - folders
 units:
   ms:
     dimension: time

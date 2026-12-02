@@ -334,6 +334,15 @@ defaultMarkers:
   - por defecto
   - valor por defecto
   - predeterminado
+fileColumns:
+  - archivo
+  - archivos
+  - fichero
+  - ficheros
+  - ruta
+  - rutas
+  - carpeta
+  - carpetas
 units:
   ms:
     dimension: time

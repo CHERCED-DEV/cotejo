@@ -1,6 +1,6 @@
 {
   "name": "cotejo-semantic",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Capas semánticas opcionales de Cotejo: candidatos por embeddings y orden por NLI sobre modelos ya cargados",
   "license": "MIT",
   "author": "Camilo Hernandez",
@@ -31,7 +31,7 @@
   },
   "homepage": "https://github.com/CHERCED-DEV/cotejo#readme",
   "peerDependencies": {
-    "cotejo-core": "0.2.0",
+    "cotejo-core": "0.3.0",
     "@huggingface/transformers": "4.3.2"
   },
   "peerDependenciesMeta": {

@@ -2,7 +2,7 @@ import { ruleSetFromData, type RawRuleSet } from './rules-data.js'
 import type { RuleSet } from './types.js'
 
 const RAW: RawRuleSet = {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "rules": [
     {
       "id": "conflict.polarity",

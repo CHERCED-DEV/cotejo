@@ -14,7 +14,7 @@ encuentra cinco fallas:
 Cada hallazgo trae su evidencia (archivo, línea, id y fragmento original), su puntaje desglosado, por qué es un
 problema y cómo refutarlo.
 
-**Estado:** versión 0.2.0. Cada release trae los tarballs de `cotejo-core`, `cotejo-semantic` y `cotejo-trace`, que se
+**Estado:** versión 0.3.0. Cada release trae los tarballs de `cotejo-core`, `cotejo-semantic` y `cotejo-trace`, que se
 instalan por URL. No hay paquete en npm, así que la CLI, la Action y el servidor MCP corren desde este repo.
 
 ## Qué revisa
@@ -34,6 +34,7 @@ opcionales.
 | C1 | Contradicción de valor | La misma frase con los números enmascarados (y las unidades normalizadas) y otro valor |
 | C1 | Polaridad opuesta | Las mismas palabras de contenido, una con negación y otra sin |
 | C1 | Cobertura (`breve`) | Criterios que no cubren ningún requisito o cubren uno que no existe, y requisitos sin criterio |
+| C1 | Oficio (en Estructura) | Detalle de implementación dentro de la spec, «No incluye» que falta, está vacío o solo trae relleno, y criterios que juntan dos comprobaciones |
 | C2 + C3 | Semántica | Embeddings que proponen candidatos y un NLI pequeño que los ordena. Lista para revisar, nunca un veredicto |
 | C4 | Trazabilidad | «Posiblemente implementado»: BM25 sobre el repo con un puente de glosario es→en. Nunca dice «ya existe» |
 
@@ -91,7 +92,7 @@ jobs:
 
 Revisa solo las specs que cambian en el PR, sube el SARIF a code scanning y GitHub anota las líneas. En un fork sin
 permiso de code scanning deja el SARIF y el Markdown como artefacto y el resumen en el log. Conviene fijar una
-etiqueta (`@v0.2.0`) o un SHA en lugar de `main`.
+etiqueta (`@v0.3.0`) o un SHA en lugar de `main`.
 
 ### Agentes: skill de Claude Code y servidor MCP
 
@@ -123,7 +124,8 @@ compactSummary(report, 'es')
 - **Contrato:** el de la sección «Núcleo» del plan de la 047, con un cambio desde la 0.2.0: cada modelo de
   `reproducibility.models` trae `id`, `sha256` y `revision`, y los dos últimos pueden ser `null` (ver «Capas C2 y
   C3»). Además exporta lo que usan las capas y la CLI (`ingest`, `makeFinding`, `mergeFindings`, `fileLinkFindings`,
-  `extendRuleSet`).
+  `extendRuleSet`). La 0.3.0 solo suma: listas nuevas en los diccionarios, `tables` y `codeBlocks` en el modelo del
+  documento, `source` en cada unidad y `langVars` en `makeFinding`, para mensajes con variables propias de cada idioma.
 - **Reproducible:** la misma entrada y las mismas reglas dan el mismo `reportHash`, que excluye `timingsMs`. Los
   puntajes se redondean a tres decimales.
 - **Perfiles:** `speckit`, `cherced` y `breve`. Sin perfil, Cotejo intenta reconocerlo; si no reconoce la plantilla,
@@ -131,7 +133,7 @@ compactSummary(report, 'es')
 - **Puntaje:** 1,0 si el hallazgo es un hecho (un ID no existe) y un peso fijo si es un indicio (un término vago vale
   0,7; una contradicción de valor, 0,95). Los pesos viven en las reglas.
 - **Instalación sin npm:** cada release trae `cotejo-core-<versión>.tgz` y su `SHA256SUMS`. Se instala por URL, con su
-  hash en el lock: `npm install https://github.com/CHERCED-DEV/cotejo/releases/download/v0.2.0/cotejo-core-0.2.0.tgz`.
+  hash en el lock: `npm install https://github.com/CHERCED-DEV/cotejo/releases/download/v0.3.0/cotejo-core-0.3.0.tgz`.
   En local sale de `npm run pack:release`, en `dist-release/`.
 
 ### Perfil `breve`
@@ -168,6 +170,25 @@ cotejo analizar spec.md --reglas mis-reglas/
 
 `mis-reglas/` puede cambiar el nivel de una regla (`id: language.vague` con `level: error`) o sumar términos
 (`lang: es` con `vague: [pronto]`). Después de editar `rules/`, `npm run rules` regenera `default-rules.ts`.
+
+### Reglas de oficio
+
+Desde la 0.3.0, tres reglas revisan cómo está escrita la spec y no lo que pide. Las tres van en la familia «Estructura»:
+
+| Regla | Nivel | Perfiles | Marca | No marca |
+|---|---|---|---|---|
+| `structure.implementation-detail` | `note` | `speckit`, `cherced`, `breve` | Rutas con número de línea (también en enlaces), tablas de archivos, bloques de shell y comandos en código en línea | Rutas sin línea, horas, versiones, puertos, código que no es shell, documentos sin perfil y las secciones de cierre como «Cómo quedó» |
+| `structure.excludes-required` | `warning` | `cherced`, `breve` | «No incluye» que falta, está vacío o solo dice «Nada», «Ninguno» o «N/A» | El perfil `speckit`, cuya plantilla no trae la sección. En `breve`, la falta y el vacío siguen saliendo con sus reglas de antes |
+| `structure.compound-criterion` | `note` | Todos | Criterios con dos metas numéricas distintas («300 ms o menos» y «por debajo del 1 %»), con dos resultados con verbo propio unidos por «y», o escenarios con dos acciones encadenadas | Una carga con su meta («5 s o menos para 10.000 pedidos»), enumeraciones, sujetos compuestos, lo que va entre paréntesis y, por defecto, dos resultados de una misma acción en un escenario |
+
+- **Vocabulario como datos:** los verbos de resultado, los comparadores, los determinantes, los rellenos y los nombres
+  de columna de archivos viven en los diccionarios; los lenguajes de shell, los comandos, las extensiones y las
+  secciones de cierre, en los parámetros de cada regla.
+- **Escenarios estrictos:** en BDD, varios efectos de una acción son una conducta, así que no se marcan. Para
+  marcarlos, una regla propia con `id: structure.compound-criterion` y `params: { scenarioResults: true }`.
+- **Ruido medido antes de publicar:** sobre las 49 specs de CHERCED-WORLD, el detalle de implementación salta en 12
+  (20 notas), los criterios compuestos en 14 (34 notas) y «No incluye» en 24, todas specs `cherced` escritas antes de
+  que la casa lo exigiera. Sobre la muestra de la demo del AI Lab, en español y en inglés, no dan ningún hallazgo.
 
 ## Capas C2 y C3: modelos fijados por revisión
 
@@ -244,6 +265,12 @@ medición de la 014. Cada spec tiene unas 10.000 líneas y 2.170 requisitos.
 La meta de SC-4707 para C1 es 1 s o menos con 10.000 líneas. El spike de la 014 midió 0,23 s de CPU con reglas más
 simples y sin parser de Markdown.
 
+**La 0.3.0, con la máquina cargada.** La medición del 2 de diciembre de 2026 (en [`bench/results/`](./bench/results))
+se hizo con la CPU al 100 % por otras sesiones, así que sus tiempos (de 1.968 a 2.737 ms en frío) no se comparan con
+los de la tabla. Las métricas por detector y los hallazgos de las tres semillas son los mismos de la 0.2.0. En la misma
+tanda, alternando las dos versiones sobre las tres semillas, las medianas fueron de 1.431 a 1.926 ms con la 0.2.0 y de
+1.291 a 1.766 ms con la 0.3.0: las tres reglas nuevas no se distinguen del ruido. Falta repetirla en una máquina quieta.
+
 ### Tokens que se ahorra el agente
 
 Con el mismo estimador en los dos lados (cada palabra cuenta `ceil(largo / 4)` tokens y cada signo, 1), el resumen
@@ -276,6 +303,20 @@ Veinte requisitos del portafolio (diez existen y diez no, de la medición de la 
   las del spike de la 014.
 
 ## Cambios
+
+### 0.3.0
+
+Tres reglas de oficio para specs, como datos y en los dos idiomas (ver «Reglas de oficio»), y un arreglo:
+
+- `structure.implementation-detail` (nota): el detalle de implementación va en el plan;
+- `structure.excludes-required` (advertencia): «No incluye» es obligatorio y nunca va vacío en `cherced` y `breve`. En
+  `cherced`, la falta deja de salir como sección recomendada;
+- `structure.compound-criterion` (nota): un criterio, una comprobación;
+- el parser ya no se cae con un ítem de lista vacío, y una línea que empieza con «28.» dentro de un ítem sigue su texto
+  en lugar de abrir una lista, como pide CommonMark.
+
+El conjunto de reglas pasa a 1.1.0, así que cambia el `configHash` de todos los reportes. Las métricas del corpus
+sintético no cambian.
 
 ### 0.2.0
 

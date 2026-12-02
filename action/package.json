@@ -1,13 +1,13 @@
 {
   "name": "cotejo-action",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "GitHub Action de Cotejo",
   "license": "MIT",
   "type": "module",
   "main": "./dist/run.js",
   "dependencies": {
-    "cotejo": "0.2.0",
-    "cotejo-core": "0.2.0"
+    "cotejo": "0.3.0",
+    "cotejo-core": "0.3.0"
   }
 }

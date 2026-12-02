@@ -1,4 +1,4 @@
-# Tokens que se ahorra el agente (Cotejo 0.2.0)
+# Tokens que se ahorra el agente (Cotejo 0.3.0)
 
 Estimador: cotejo-core estimateTokens: cada palabra cuenta ceil(largo / 4) tokens y cada signo, 1. Es el mismo en los dos lados.
 

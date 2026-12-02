@@ -1,6 +1,6 @@
-# Medición sintética de Cotejo 0.2.0
+# Medición sintética de Cotejo 0.3.0
 
-Fecha: 2026-11-28. Máquina: Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz, 8 hilos, 34.1 GB de RAM, Node v20.19.0, win32 10.0.26200.
+Fecha: 2026-12-02. Máquina: Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz, 8 hilos, 34.1 GB de RAM, Node v20.19.0, win32 10.0.26200.
 
 ## Precisión, recall y F1 de la capa C1
 
@@ -20,9 +20,9 @@ Fecha: 2026-11-28. Máquina: Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz, 8 hilos,
 
 | Semilla | Líneas | Unidades | Frío | Caliente (mediana de 4) | CPU en frío | RSS pico del proceso | Hallazgos | Mismo hash en 5 corridas y en otro proceso |
 |---|---|---|---|---|---|---|---|---|
-| 14 | 9991 | 6660 | 745 ms | 652.8 ms | 1407 ms | 332.7 MB | 1153 | sí |
-| 41 | 9996 | 6660 | 784.1 ms | 704.7 ms | 1391 ms | 334 MB | 1128 | sí |
-| 47 | 10019 | 6689 | 997.2 ms | 733 ms | 1626 ms | 335.7 MB | 1119 | sí |
+| 14 | 9991 | 6660 | 2379.5 ms | 1707.5 ms | 2328 ms | 351.8 MB | 1153 | sí |
+| 41 | 9996 | 6660 | 1968.3 ms | 1435.7 ms | 2063 ms | 378 MB | 1128 | sí |
+| 47 | 10019 | 6689 | 2737 ms | 2136.9 ms | 2563 ms | 384.2 MB | 1119 | sí |
 
 ## Tokens para el agente
 

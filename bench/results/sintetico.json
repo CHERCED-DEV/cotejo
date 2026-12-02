@@ -1,6 +1,6 @@
 {
-  "cotejo": "0.2.0",
-  "fecha": "2026-11-28",
+  "cotejo": "0.3.0",
+  "fecha": "2026-12-02",
   "maquina": {
     "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
     "hilos": 8,
@@ -19,25 +19,25 @@
         "truthSha256": "79106662ce2e2bd52f64e0c2ee6c111bba34873256be1e89912e745e277c79c7"
       },
       "c1": {
-        "coldMs": 745,
-        "warmMedianMs": 652.8,
+        "coldMs": 2379.5,
+        "warmMedianMs": 1707.5,
         "warmRunsMs": [
-          711.1,
-          665,
-          640.6,
-          628.7
+          1576.1,
+          1607.2,
+          1807.9,
+          4207.5
         ],
-        "cpuMs": 1407,
-        "maxRssMb": 332.7,
-        "heapUsedMb": 88.6
+        "cpuMs": 2328,
+        "maxRssMb": 351.8,
+        "heapUsedMb": 124.5
       },
       "reproducible": {
         "hashes": [
-          "cb94c13ac811f0e4c8362874167aa52d787c111cd44a3495953dea99c46d6ea7"
+          "fa245c2d286f32d8d9a5339655948b6fd235ef67ba5f58611a052406c09d7eda"
         ],
         "same": true
       },
-      "reportHash": "cb94c13ac811f0e4c8362874167aa52d787c111cd44a3495953dea99c46d6ea7",
+      "reportHash": "fa245c2d286f32d8d9a5339655948b6fd235ef67ba5f58611a052406c09d7eda",
       "findings": {
         "total": 1153,
         "bySeverity": {
@@ -158,25 +158,25 @@
         "truthSha256": "3d4de927ff999213f87f55276ab4a2cc053b467eb8fdc2f73e990085dc52c64f"
       },
       "c1": {
-        "coldMs": 784.1,
-        "warmMedianMs": 704.7,
+        "coldMs": 1968.3,
+        "warmMedianMs": 1435.7,
         "warmRunsMs": [
-          766.3,
-          677.1,
-          732.3,
-          631.3
+          2075.4,
+          1347.6,
+          1457.6,
+          1413.7
         ],
-        "cpuMs": 1391,
-        "maxRssMb": 334,
-        "heapUsedMb": 91.8
+        "cpuMs": 2063,
+        "maxRssMb": 378,
+        "heapUsedMb": 317.7
       },
       "reproducible": {
         "hashes": [
-          "a85a49d1dc5f1499b9b6c654d83da77e44a372126a4bbac5421e020c0feb7624"
+          "c105f4a569e42f210a02f43a98c668aaee5145a40c3535f46395a1dbdc68f9d7"
         ],
         "same": true
       },
-      "reportHash": "a85a49d1dc5f1499b9b6c654d83da77e44a372126a4bbac5421e020c0feb7624",
+      "reportHash": "c105f4a569e42f210a02f43a98c668aaee5145a40c3535f46395a1dbdc68f9d7",
       "findings": {
         "total": 1128,
         "bySeverity": {
@@ -297,25 +297,25 @@
         "truthSha256": "0450ebf6591442c125eeb1ed7a040f7fb0188d20b30c49277e19ce9abe423bad"
       },
       "c1": {
-        "coldMs": 997.2,
-        "warmMedianMs": 733,
+        "coldMs": 2737,
+        "warmMedianMs": 2136.9,
         "warmRunsMs": [
-          976.5,
-          792,
-          674.1,
-          601.1
+          2591,
+          2112.8,
+          1649.3,
+          2161
         ],
-        "cpuMs": 1626,
-        "maxRssMb": 335.7,
-        "heapUsedMb": 93.9
+        "cpuMs": 2563,
+        "maxRssMb": 384.2,
+        "heapUsedMb": 92.3
       },
       "reproducible": {
         "hashes": [
-          "c1a6857bbde40b242b11e41d6e4f246be36a05c0267947de608bc2cdaad07b45"
+          "9a5dd63b41829dca9ed39b3a601f49138e790fa4fde6af4392c9e43b5c6679d1"
         ],
         "same": true
       },
-      "reportHash": "c1a6857bbde40b242b11e41d6e4f246be36a05c0267947de608bc2cdaad07b45",
+      "reportHash": "9a5dd63b41829dca9ed39b3a601f49138e790fa4fde6af4392c9e43b5c6679d1",
       "findings": {
         "total": 1119,
         "bySeverity": {

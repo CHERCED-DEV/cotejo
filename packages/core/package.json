@@ -1,6 +1,6 @@
 {
   "name": "cotejo-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Núcleo determinista de Cotejo: entra texto y sale un reporte, sin red, sin sistema de archivos y sin modelos",
   "license": "MIT",
   "author": "Camilo Hernandez",

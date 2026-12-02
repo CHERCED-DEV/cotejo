@@ -279,7 +279,9 @@ SC-4712 asks for less than 5 %.
 ### "Possibly implemented" against the site
 
 Twenty portfolio requirements (ten exist and ten do not, from spec 014's measurement) against 958 files in `app`,
-`components`, `lib` and `content` of the CHERCED-WORLD repository:
+`components`, `lib` and `content` of the CHERCED-WORLD repository, at commit `0cbf1b1`. CI pins that commit: the site
+keeps growing and every new file moves the ranking, so measuring against its live branch would change the figure
+without Cotejo changing.
 
 | Variant | Existing ones in the top 5 | Missing ones with no claim |
 |---|---|---|

@@ -33,6 +33,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: CHERCED-DEV/CHERCED-WORLD
+          ref: 0cbf1b1929baf6c3372d73bf38cde67be7faf853
           path: sitio
           sparse-checkout: |
             app

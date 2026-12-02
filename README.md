@@ -280,7 +280,9 @@ compacto de cada spec de 10.000 líneas mide entre el 1,35 % y el 1,40 % de la s
 ### «Posiblemente implementado» contra el sitio
 
 Veinte requisitos del portafolio (diez existen y diez no, de la medición de la 014) contra 958 archivos de `app`,
-`components`, `lib` y `content` del repo de CHERCED-WORLD:
+`components`, `lib` y `content` del repo de CHERCED-WORLD, en el commit `0cbf1b1`. La CI fija ese commit: el sitio
+sigue creciendo y cada archivo nuevo mueve el ranking, así que medir contra su rama viva cambiaría la cifra sin que
+Cotejo cambie.
 
 | Variante | Existen y aparecen en los 5 primeros | No existen y no se afirma nada |
 |---|---|---|

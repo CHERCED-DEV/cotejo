@@ -3,6 +3,7 @@ import { fold } from './text.js'
 import type { Dictionary, SectionKey } from './types.js'
 
 export type UnitKind = 'requirement' | 'criterion' | 'story' | 'question' | 'task' | 'item' | 'paragraph' | 'row'
+export type UnitSource = 'item' | 'paragraph' | 'row' | 'heading'
 
 export type Unit = {
   index: number
@@ -10,6 +11,7 @@ export type Unit = {
   label: string | null
   unitId: string | null
   kind: UnitKind
+  source: UnitSource
   line: number
   column: number
   endLine: number
@@ -40,6 +42,10 @@ export type Section = {
   children: number[]
 }
 
+export type TableCell = { text: string; code: boolean }
+export type TableInfo = { index: number; line: number; column: number; section: number | null; header: TableCell[]; rows: Array<{ unit: number; cells: TableCell[] }> }
+export type CodeBlockInfo = { line: number; endLine: number; info: string; section: number | null; closed: boolean }
+
 export type GlossaryEntry = { term: string; unit: number; codeNames: string[]; acronym: boolean }
 export type IdMention = { id: string; prefix: string; number: number; unit: number; offset: number }
 
@@ -49,6 +55,8 @@ export type DocModel = {
   lines: string[]
   units: Unit[]
   sections: Section[]
+  tables: TableInfo[]
+  codeBlocks: CodeBlockInfo[]
   anchors: Set<string>
   glossary: GlossaryEntry[]
   acronymDefs: Set<string>
@@ -100,7 +108,7 @@ const ITEM_LABEL_AFTER = /^(?:\s*$|\s*[:.)\]—–-]|\s+[\p{Lu}¿¡«"])/u
 const LABEL_SEP = /^[\s*:.)\]—–-]*/
 const HYPHEN_ID = /(?<![\p{L}\p{N}_./#-])([A-Z][A-Z0-9]{0,5})-(\d{1,5})(?:\.\d+)?(?![\p{L}\p{N}_]|-\d)/gu
 const PLAIN_ID = /(?<![\p{L}\p{N}_./#-])([A-Z]{1,3})(\d{3,5})(?![\p{L}\p{N}_])/gu
-const GIVEN_WHEN = /^(dado|given|cuando|when)\b/
+export const GIVEN_WHEN = /^(dado|given|cuando|when)\b/
 
 export function normalizeTitle(title: string): string {
   return fold(title)
@@ -290,6 +298,10 @@ export function ingest(source: string, path: string, dicts: readonly Dictionary[
   const seenTables = new Set<number>()
   const mentionTables = referenceTables(parsed.blocks)
   const keyCount = new Map<string, number>()
+  const tables: TableInfo[] = []
+  const tableByIndex = new Map<number, TableInfo>()
+  const codeBlocks: CodeBlockInfo[] = []
+  const toCell = (c: Inline): TableCell => ({ text: c.text, code: c.code.some((s) => s.start <= c.text.length - c.text.trimStart().length) })
 
   const currentSection = () => (sectionStack.length > 0 ? (sectionStack[sectionStack.length - 1] as number) : null)
 
@@ -303,7 +315,7 @@ export function ingest(source: string, path: string, dicts: readonly Dictionary[
     return null
   }
 
-  const addUnit = (inl: Inline, kindHint: UnitKind, labelMode: 'item' | 'cell' | 'paragraph' | null, line: number, col: number, endLine: number, parentBlock: number | null, labelInline?: Inline, checkbox = false) => {
+  const addUnit = (inl: Inline, source: UnitSource, kindHint: UnitKind, labelMode: 'item' | 'cell' | 'paragraph' | null, line: number, col: number, endLine: number, parentBlock: number | null, labelInline?: Inline, checkbox = false) => {
     const lab = labelMode ? detectLabel(labelInline ?? inl, labelMode, checkbox) : null
     const label = lab?.label ?? null
     const parent = parentBlock !== null ? (blockToUnit.get(parentBlock) ?? null) : null
@@ -331,6 +343,7 @@ export function ingest(source: string, path: string, dicts: readonly Dictionary[
       label,
       unitId,
       kind,
+      source,
       line,
       column: col,
       endLine,
@@ -368,12 +381,13 @@ export function ingest(source: string, path: string, dicts: readonly Dictionary[
       if (parent !== null) (sections[parent] as Section).children.push(index)
       sectionStack.push(index)
       const lab = detectLabel(b.inline, 'paragraph') ?? detectLabel(b.inline, 'item')
-      if (lab) addUnit(b.inline, 'item', 'item', b.line, b.col, b.line, null)
+      if (lab) addUnit(b.inline, 'heading', 'item', 'item', b.line, b.col, b.line, null)
       return
     }
     if (b.kind === 'code') {
       const s = currentSection()
       if (s !== null) (sections[s] as Section).codeBlocks++
+      codeBlocks.push({ line: b.line, endLine: b.endLine, info: b.info, section: s, closed: b.endLine > b.line })
       return
     }
     if (b.kind === 'html') {
@@ -383,12 +397,16 @@ export function ingest(source: string, path: string, dicts: readonly Dictionary[
     if (b.kind === 'row') {
       if (!seenTables.has(b.table)) {
         seenTables.add(b.table)
+        const info: TableInfo = { index: b.table, line: b.line, column: b.col, section: currentSection(), header: b.cells.map(toCell), rows: [] }
+        tables.push(info)
+        tableByIndex.set(b.table, info)
         return
       }
       const cellsText = b.cells.map((c) => c.text)
       const firstCell = b.cells[0]
       const combined = concatInline(b.cells, ' | ')
-      const idx = addUnit(combined, 'row', firstCell && !mentionTables.has(b.table) ? 'cell' : null, b.line, b.col, b.line, b.parentItem, firstCell)
+      const idx = addUnit(combined, 'row', 'row', firstCell && !mentionTables.has(b.table) ? 'cell' : null, b.line, b.col, b.line, b.parentItem, firstCell)
+      tableByIndex.get(b.table)?.rows.push({ unit: idx, cells: b.cells.map(toCell) })
       if (firstCell && (units[idx] as Unit).label) {
         const u = units[idx] as Unit
         u.bodyStart = firstCell.text.length + 3
@@ -397,12 +415,12 @@ export function ingest(source: string, path: string, dicts: readonly Dictionary[
       return
     }
     if (b.kind === 'item') {
-      const idx = addUnit(b.inline, 'item', 'item', b.line, b.col, b.endLine, b.parentItem, undefined, b.checked !== null)
+      const idx = addUnit(b.inline, 'item', 'item', 'item', b.line, b.col, b.endLine, b.parentItem, undefined, b.checked !== null)
       blockToUnit.set(bi, idx)
       return
     }
     if (b.inline.text.trim().length === 0) return
-    addUnit(b.inline, 'paragraph', 'paragraph', b.line, b.col, b.endLine, b.parentItem)
+    addUnit(b.inline, 'paragraph', 'paragraph', 'paragraph', b.line, b.col, b.endLine, b.parentItem)
   })
 
   const idDefs = new Map<string, number[]>()
@@ -461,7 +479,7 @@ export function ingest(source: string, path: string, dicts: readonly Dictionary[
     }
   }
 
-  return { path, source, lines: parsed.lines, units, sections, anchors, glossary, acronymDefs, idDefs, mentions, knownPrefixes }
+  return { path, source, lines: parsed.lines, units, sections, tables, codeBlocks, anchors, glossary, acronymDefs, idDefs, mentions, knownPrefixes }
 }
 
 export function unitBody(u: Unit): string {

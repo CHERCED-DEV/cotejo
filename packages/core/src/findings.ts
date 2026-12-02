@@ -20,6 +20,7 @@ export type FindingSpec = {
   evidence: Evidence[]
   components?: Record<string, number | string>
   vars?: Record<string, string | number>
+  langVars?: Partial<Record<Lang, Record<string, string | number>>>
   key: readonly unknown[]
   layers?: Layer[]
   severity?: Severity
@@ -32,9 +33,10 @@ export function makeFinding(spec: FindingSpec): Finding {
   const score = round3(spec.score ?? (rule.kind === 'fact' ? 1 : rule.weight))
   const components: Record<string, number | string> = { basis: rule.kind, ...(rule.kind === 'signal' ? { weight: rule.weight } : {}), ...(spec.components ?? {}) }
   for (const [k, v] of Object.entries(components)) if (typeof v === 'number') components[k] = round3(v)
-  const vars = { ...components, ...(spec.vars ?? {}) }
-  const why = { es: renderTemplate(rule.why.es, vars), en: renderTemplate(rule.why.en, vars) } as Record<Lang, string>
-  const howToRefute = { es: renderTemplate(rule.howToRefute.es, vars), en: renderTemplate(rule.howToRefute.en, vars) } as Record<Lang, string>
+  const base = { ...components, ...(spec.vars ?? {}) }
+  const vars = (lang: Lang) => ({ ...base, ...(spec.langVars?.[lang] ?? {}) })
+  const why = { es: renderTemplate(rule.why.es, vars('es')), en: renderTemplate(rule.why.en, vars('en')) } as Record<Lang, string>
+  const howToRefute = { es: renderTemplate(rule.howToRefute.es, vars('es')), en: renderTemplate(rule.howToRefute.en, vars('en')) } as Record<Lang, string>
   return {
     id: '',
     rule: rule.id,

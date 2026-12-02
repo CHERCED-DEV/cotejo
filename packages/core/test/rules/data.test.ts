@@ -86,3 +86,15 @@ describe('parser: ítems vacíos y números al inicio de una línea', () => {
     expect(doc.units.map((u) => u.text)).toEqual(['Uno', 'Dos', '', 'Cuatro'])
   })
 })
+
+describe('modelo del documento', () => {
+  it('guarda las tablas con su encabezado, los bloques de código con su marca y el origen de cada unidad', () => {
+    const text = ['# T', '', '## Requisitos', '', '- **FR-0001**: Uno.', '', '| Archivo | Qué |', '|---|---|', '| `lib/a.ts` | Algo |', '', '```bash', 'npm test', '```', '', 'Un párrafo.', ''].join('\n')
+    const doc = ingest(text, 'spec.md', [DEFAULT_RULES.dictionaries.es])
+    expect(doc.tables.map((t) => [t.line, t.header.map((c) => c.text), t.rows.map((r) => r.cells.map((c) => [c.text, c.code]))])).toEqual([
+      [7, ['Archivo', 'Qué'], [[['lib/a.ts', true], ['Algo', false]]]],
+    ])
+    expect(doc.codeBlocks).toEqual([{ line: 11, endLine: 13, info: 'bash', section: 1, closed: true }])
+    expect(doc.units.map((u) => u.source)).toEqual(['item', 'row', 'paragraph'])
+  })
+})

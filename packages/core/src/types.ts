@@ -100,6 +100,15 @@ export type Dictionary = {
   pendingMarkers: readonly string[]
   clarificationMarkers: readonly string[]
   defaultMarkers: readonly string[]
+  resultVerbs: readonly string[]
+  comparatorsBefore: readonly string[]
+  comparatorsAfter: readonly string[]
+  determiners: readonly string[]
+  preverbs: readonly string[]
+  relativeWords: readonly string[]
+  conjunctions: readonly string[]
+  emptyMarkers: readonly string[]
+  fileColumns: readonly string[]
   units: Readonly<Record<string, UnitDefinition>>
   sections: Readonly<Partial<Record<SectionKey, readonly string[]>>>
 }

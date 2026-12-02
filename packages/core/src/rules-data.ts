@@ -20,6 +20,15 @@ const LIST_KEYS = [
   'pendingMarkers',
   'clarificationMarkers',
   'defaultMarkers',
+  'resultVerbs',
+  'comparatorsBefore',
+  'comparatorsAfter',
+  'determiners',
+  'preverbs',
+  'relativeWords',
+  'conjunctions',
+  'emptyMarkers',
+  'fileColumns',
 ] as const
 
 export type RawRuleSet = { version: string; rules: readonly unknown[]; dictionaries: Readonly<Record<Lang, unknown>> }

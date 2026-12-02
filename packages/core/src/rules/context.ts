@@ -1,9 +1,16 @@
-import { makeFinding } from '../findings.js'
+import { makeFinding, renderTemplate } from '../findings.js'
 import { positionAt, unitBody, type DocModel, type Unit } from '../ingest.js'
 import { lexiconSets, type LexiconSets } from '../text.js'
 import type { Dictionary, Evidence, Finding, Lang, Profile, RuleDefinition, RuleParam, RuleSet, Severity } from '../types.js'
 
 export type EvidenceRef = { unit: number; offset?: number; fragment?: string }
+
+export type EmitExtra = {
+  components?: Record<string, number | string>
+  vars?: Record<string, string | number>
+  langVars?: Partial<Record<Lang, Record<string, string | number>>>
+  severity?: Severity
+}
 
 export type RuleContext = {
   doc: DocModel
@@ -16,7 +23,8 @@ export type RuleContext = {
   param<T extends RuleParam>(rule: RuleDefinition, name: string, fallback: T): T
   evidence(ref: EvidenceRef): Evidence
   docEvidence(line: number, column: number, fragment: string): Evidence
-  emit(rule: RuleDefinition, evidence: Evidence[], key: readonly unknown[], extra?: { components?: Record<string, number | string>; vars?: Record<string, string | number>; severity?: Severity }): void
+  emit(rule: RuleDefinition, evidence: Evidence[], key: readonly unknown[], extra?: EmitExtra): void
+  phrase(rule: RuleDefinition, name: string, vars: Readonly<Record<string, string | number>>): Record<Lang, string>
   findings: Finding[]
 }
 
@@ -60,7 +68,14 @@ export function createContext(doc: DocModel, rules: RuleSet, lang: Lang, profile
       return { file: doc.path, line, column, unitId: null, fragment: clip(fragment) }
     },
     emit(rule, evidence, key, extra) {
-      findings.push(makeFinding({ rule, evidence, key, components: extra?.components, vars: extra?.vars, severity: extra?.severity }))
+      findings.push(makeFinding({ rule, evidence, key, components: extra?.components, vars: extra?.vars, langVars: extra?.langVars, severity: extra?.severity }))
+    },
+    phrase(rule, name, vars) {
+      const pick = (l: Lang) => {
+        const v = rule.params[`${l}.${name}`]
+        return renderTemplate(typeof v === 'string' ? v : name, vars)
+      }
+      return { es: pick('es'), en: pick('en') }
     },
   }
 }

@@ -15,7 +15,6 @@ params:
     - requirements|functionalRequirements
   cherced.recommended:
     - successCriteria
-    - outOfScope
     - questions
   breve.required:
     - title

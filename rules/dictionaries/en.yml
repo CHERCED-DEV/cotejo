@@ -316,6 +316,15 @@ defaultMarkers:
   - default
   - by default
   - defaults to
+emptyMarkers:
+  - none
+  - nothing
+  - nothing else
+  - nothing for now
+  - n/a
+  - not applicable
+  - no exclusions
+  - there are no exclusions
 fileColumns:
   - file
   - files

@@ -334,6 +334,16 @@ defaultMarkers:
   - por defecto
   - valor por defecto
   - predeterminado
+emptyMarkers:
+  - nada
+  - nada más
+  - nada por ahora
+  - ninguno
+  - ninguna
+  - no aplica
+  - n/a
+  - sin exclusiones
+  - no hay exclusiones
 fileColumns:
   - archivo
   - archivos

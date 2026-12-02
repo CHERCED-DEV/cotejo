@@ -527,6 +527,33 @@ const RAW: RawRuleSet = {
       }
     },
     {
+      "id": "structure.excludes-required",
+      "family": "structure",
+      "level": "warning",
+      "kind": "fact",
+      "weight": 1,
+      "profiles": [
+        "cherced",
+        "breve"
+      ],
+      "params": {
+        "es.missing": "Falta la sección «No incluye»",
+        "en.missing": "The «Out of scope» section is missing",
+        "es.empty": "La sección «{section}» está vacía",
+        "en.empty": "The «{section}» section is empty",
+        "es.placeholder": "La sección «{section}» solo dice «{detail}»",
+        "en.placeholder": "The «{section}» section only says «{detail}»"
+      },
+      "why": {
+        "es": "{problem}: la spec no dice qué deja fuera esta entrega, y lo que no se deja fuera por escrito termina dentro.",
+        "en": "{problem}: the spec does not say what this delivery leaves out, and what is not ruled out in writing ends up in."
+      },
+      "howToRefute": {
+        "es": "Escribe al menos un punto con algo concreto que esta entrega no hará, y por qué. Si de verdad no queda nada fuera, dilo con la razón («Nada: es un arreglo de una línea»).",
+        "en": "Write at least one item with something concrete this delivery will not do, and why. If nothing is really left out, say so with the reason («Nothing: it is a one-line fix»)."
+      }
+    },
+    {
       "id": "structure.implementation-detail",
       "family": "structure",
       "level": "note",
@@ -683,7 +710,6 @@ const RAW: RawRuleSet = {
         ],
         "cherced.recommended": [
           "successCriteria",
-          "outOfScope",
           "questions"
         ],
         "breve.required": [
@@ -1130,6 +1156,17 @@ const RAW: RawRuleSet = {
         "por defecto",
         "valor por defecto",
         "predeterminado"
+      ],
+      "emptyMarkers": [
+        "nada",
+        "nada más",
+        "nada por ahora",
+        "ninguno",
+        "ninguna",
+        "no aplica",
+        "n/a",
+        "sin exclusiones",
+        "no hay exclusiones"
       ],
       "fileColumns": [
         "archivo",
@@ -1783,6 +1820,16 @@ const RAW: RawRuleSet = {
         "default",
         "by default",
         "defaults to"
+      ],
+      "emptyMarkers": [
+        "none",
+        "nothing",
+        "nothing else",
+        "nothing for now",
+        "n/a",
+        "not applicable",
+        "no exclusions",
+        "there are no exclusions"
       ],
       "fileColumns": [
         "file",

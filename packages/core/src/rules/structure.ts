@@ -2,6 +2,7 @@ import { satisfied, sectionKeys } from '../profiles.js'
 import type { Unit } from '../ingest.js'
 import { fold } from '../text.js'
 import type { RuleContext } from './context.js'
+import { hasRealExcludes } from './craft.js'
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
@@ -35,12 +36,15 @@ export function structureRules(ctx: RuleContext): void {
 
   const empty = ctx.rule('structure.empty-section')
   const emptyExcludes = ctx.rule('structure.empty-excludes')
+  const excludesRequired = ctx.rule('structure.excludes-required')
+  const excludesHandled = excludesRequired !== null && !hasRealExcludes(doc, ctx.dicts)
   for (const s of doc.sections) {
     if (s.units.length > 0 || s.codeBlocks > 0 || s.children.length > 0) continue
     if (s.key === 'outOfScope' && emptyExcludes) {
       ctx.emit(emptyExcludes, [ctx.docEvidence(s.line, s.column, s.title)], [s.title], { components: { section: s.title } })
       continue
     }
+    if (s.key === 'outOfScope' && excludesHandled) continue
     if (empty) ctx.emit(empty, [ctx.docEvidence(s.line, s.column, s.title)], [s.title, s.depth], { components: { section: s.title } })
   }
 

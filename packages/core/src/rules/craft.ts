@@ -1,6 +1,6 @@
-import { normalizeTitle, type CodeBlockInfo, type DocModel, type TableCell, type TableInfo, type Unit } from '../ingest.js'
+import { normalizeTitle, unitBody, type CodeBlockInfo, type DocModel, type Section, type TableCell, type TableInfo, type Unit } from '../ingest.js'
 import { fold } from '../text.js'
-import type { Evidence, RuleDefinition } from '../types.js'
+import type { Dictionary, Evidence, RuleDefinition } from '../types.js'
 import { clip, type RuleContext } from './context.js'
 
 const LINE_REF = /(?<![\p{L}\p{N}_.@-])(?:[\p{L}\p{N}_.@[\]-]+\/)*[\p{L}\p{N}_@[\]-][\p{L}\p{N}_.@[\]-]*\.[A-Za-z][A-Za-z0-9]{0,7}(?::\d+(?:[:-]\d+)?|#L\d+(?:-L?\d+)?)(?![\p{L}\p{N}_])/gu
@@ -17,6 +17,7 @@ const normalizeFiller = (s: string) =>
 
 export function craftRules(ctx: RuleContext): void {
   implementationDetail(ctx)
+  excludesRequired(ctx)
 }
 
 function sectionSet(doc: DocModel, titles: readonly string[]): Set<number> {
@@ -133,4 +134,62 @@ function isShell(block: CodeBlockInfo, first: string, shells: ReadonlySet<string
   if (/^\$\s/.test(first)) return true
   const m = COMMAND.exec(first)
   return m !== null && commands.has((m[1] as string).toLowerCase())
+}
+
+export function hasRealExcludes(doc: DocModel, dicts: readonly Dictionary[]): boolean {
+  const markers = fillerSet(dicts)
+  return doc.sections.some((s) => s.key === 'outOfScope' && excludesState(doc, s, markers) === 'real')
+}
+
+const fillerCache = new WeakMap<readonly Dictionary[], Set<string>>()
+
+function fillerSet(dicts: readonly Dictionary[]): Set<string> {
+  let s = fillerCache.get(dicts)
+  if (!s) {
+    s = new Set(dicts.flatMap((d) => d.emptyMarkers).map(normalizeFiller))
+    fillerCache.set(dicts, s)
+  }
+  return s
+}
+
+function excludesState(doc: DocModel, s: Section, markers: ReadonlySet<string>): 'empty' | 'placeholder' | 'real' {
+  if (s.units.length === 0 && s.codeBlocks === 0 && s.children.length === 0) return 'empty'
+  if (s.children.length > 0 || s.codeBlocks > 0) return 'real'
+  const fillers = s.units.every((i) => {
+    const body = normalizeFiller(unitBody(doc.units[i] as Unit))
+    return body.length === 0 || markers.has(body)
+  })
+  return fillers ? 'placeholder' : 'real'
+}
+
+function excludesRequired(ctx: RuleContext): void {
+  const rule = ctx.rule('structure.excludes-required')
+  if (!rule || ctx.profile === null) return
+  const { doc } = ctx
+  const outs = doc.sections.filter((s) => s.key === 'outOfScope')
+  const report = (reason: string, evidence: Evidence, section: string, detail: string) => {
+    const problem = ctx.phrase(rule, reason, { section, detail })
+    ctx.emit(rule, [evidence], [reason, section], { components: { reason, section, detail }, langVars: { es: { problem: problem.es }, en: { problem: problem.en } } })
+  }
+  if (outs.length === 0) {
+    const missing = ctx.rule('structure.missing-section')
+    const required = missing ? ctx.param(missing, `${ctx.profile}.required`, [] as readonly string[]) : []
+    if (required.some((r) => r.split('|').some((k) => k.trim() === 'outOfScope'))) return
+    const title = doc.sections.find((s) => s.depth === 1)
+    report('missing', ctx.docEvidence(title?.line ?? 1, 1, title?.title ?? doc.path), '', '')
+    return
+  }
+  const markers = fillerSet(ctx.dicts)
+  const states = outs.map((s) => [s, excludesState(doc, s, markers)] as const)
+  if (states.some(([, st]) => st === 'real')) return
+  const emptyExcludes = ctx.rule('structure.empty-excludes')
+  for (const [s, st] of states) {
+    if (st === 'empty') {
+      if (!emptyExcludes) report('empty', ctx.docEvidence(s.line, s.column, s.title), s.title, '')
+      continue
+    }
+    const first = doc.units[s.units[0] as number] as Unit
+    const detail = clip(unitBody(first), 60)
+    report('placeholder', ctx.evidence({ unit: first.index }), s.title, detail)
+  }
 }

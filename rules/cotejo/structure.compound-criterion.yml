@@ -1,0 +1,29 @@
+id: structure.compound-criterion
+family: structure
+level: note
+kind: signal
+weight: 0.6
+params:
+  window: 4
+  scenarioResults: false
+  thenWords:
+    - entonces
+    - then
+  es.labeled: El criterio {criterion}
+  en.labeled: Criterion {criterion}
+  es.unlabeled: El criterio de la línea {line}
+  en.unlabeled: The criterion on line {line}
+  es.scenario: El escenario de la línea {line}
+  en.scenario: The scenario on line {line}
+  es.figures: dos metas, «{first}» y «{second}»
+  en.figures: two targets, «{first}» and «{second}»
+  es.results: dos resultados, «{first}» y «{second}»
+  en.results: two outcomes, «{first}» and «{second}»
+  es.actions: dos acciones con su resultado, «{first}» y «{second}»
+  en.actions: two actions with their outcome, «{first}» and «{second}»
+why:
+  es: "{subject} junta {problem}: si falla, no dice cuál de las dos comprobaciones no se cumplió."
+  en: "{subject} joins {problem}: when it fails, it does not say which of the two checks was missed."
+howToRefute:
+  es: Pártelo en dos criterios, uno por comprobación. Si las dos partes son una sola conducta vista de dos lados (un mensaje y su código, por ejemplo), déjalo y acéptalo en la línea base.
+  en: Split it into two criteria, one per check. If both parts are one behavior seen from two sides (a message and its code, for example), keep it and accept it in the baseline.

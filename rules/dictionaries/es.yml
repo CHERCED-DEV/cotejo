@@ -334,6 +334,295 @@ defaultMarkers:
   - por defecto
   - valor por defecto
   - predeterminado
+resultVerbs:
+  - muestra
+  - muestran
+  - ve
+  - ven
+  - oye
+  - oyen
+  - recibe
+  - reciben
+  - guarda
+  - guardan
+  - devuelve
+  - devuelven
+  - responde
+  - responden
+  - aparece
+  - aparecen
+  - desaparece
+  - desaparecen
+  - queda
+  - quedan
+  - sale
+  - salen
+  - cambia
+  - cambian
+  - envía
+  - envían
+  - registra
+  - registran
+  - crea
+  - crean
+  - borra
+  - borran
+  - elimina
+  - eliminan
+  - abre
+  - abren
+  - cierra
+  - cierran
+  - rechaza
+  - rechazan
+  - acepta
+  - aceptan
+  - marca
+  - marcan
+  - redirige
+  - redirigen
+  - carga
+  - cargan
+  - descarga
+  - descargan
+  - exporta
+  - exportan
+  - valida
+  - validan
+  - bloquea
+  - bloquean
+  - notifica
+  - notifican
+  - avisa
+  - avisan
+  - anuncia
+  - anuncian
+  - dice
+  - dicen
+  - informa
+  - informan
+  - explica
+  - explican
+  - confirma
+  - confirman
+  - calcula
+  - calculan
+  - recalcula
+  - recalculan
+  - falla
+  - fallan
+  - tarda
+  - tardan
+  - termina
+  - terminan
+  - cumple
+  - cumplen
+  - contiene
+  - contienen
+  - incluye
+  - incluyen
+  - conserva
+  - conservan
+  - mantiene
+  - mantienen
+  - actualiza
+  - actualizan
+  - publica
+  - publican
+  - inicia
+  - inician
+  - empieza
+  - empiezan
+  - detiene
+  - detienen
+  - retoma
+  - retoman
+  - vuelve
+  - vuelven
+  - regresa
+  - regresan
+  - lee
+  - leen
+  - escribe
+  - escriben
+  - pide
+  - piden
+  - cobra
+  - cobran
+  - genera
+  - generan
+  - produce
+  - producen
+  - llega
+  - llegan
+  - lleva
+  - llevan
+  - encuentra
+  - encuentran
+  - ofrece
+  - ofrecen
+  - emite
+  - emiten
+  - reporta
+  - reportan
+  - anota
+  - anotan
+  - imprime
+  - imprimen
+  - oculta
+  - ocultan
+  - resalta
+  - resaltan
+  - activa
+  - activan
+  - desactiva
+  - desactivan
+  - reintenta
+  - reintentan
+  - recupera
+  - recuperan
+  - restaura
+  - restauran
+  - reemplaza
+  - reemplazan
+  - agrega
+  - agregan
+  - quita
+  - quitan
+  - pasa
+  - pasan
+  - sube
+  - suben
+  - sigue
+  - siguen
+  - salta
+  - saltan
+  - indica
+  - indican
+  - sugiere
+  - sugieren
+  - niega
+  - niegan
+  - trata
+  - tratan
+  - usa
+  - usan
+  - tiene
+  - tienen
+  - hay
+  - es
+  - son
+  - está
+  - están
+comparatorsBefore:
+  - menos de
+  - menos del
+  - más de
+  - más del
+  - no más de
+  - no menos de
+  - al menos
+  - por lo menos
+  - como máximo
+  - como mínimo
+  - a lo sumo
+  - un máximo de
+  - un mínimo de
+  - máximo de
+  - mínimo de
+  - máximo
+  - mínimo
+  - hasta
+  - dentro de
+  - inferior a
+  - superior a
+  - mayor a
+  - mayor que
+  - menor a
+  - menor que
+  - por debajo de
+  - por debajo del
+  - por encima de
+  - por encima del
+  - "≤"
+  - "≥"
+  - "<="
+  - ">="
+  - "<"
+  - ">"
+comparatorsAfter:
+  - o menos
+  - o más
+  - o inferior
+  - o superior
+  - como máximo
+  - como mínimo
+  - a lo sumo
+  - como mucho
+determiners:
+  - el
+  - la
+  - los
+  - las
+  - un
+  - una
+  - unos
+  - unas
+  - su
+  - sus
+  - este
+  - esta
+  - estos
+  - estas
+  - ese
+  - esa
+  - esos
+  - esas
+  - cada
+  - otro
+  - otra
+  - otros
+  - otras
+  - todo
+  - toda
+  - todos
+  - todas
+preverbs:
+  - ella
+  - ellos
+  - ellas
+  - lo
+  - le
+  - les
+  - se
+  - me
+  - te
+  - nos
+  - ya
+  - también
+  - además
+  - luego
+  - después
+  - solo
+  - sólo
+  - siempre
+  - aún
+  - todavía
+relativeWords:
+  - que
+  - quien
+  - quienes
+  - donde
+  - cuando
+  - cual
+  - cuales
+  - cuyo
+  - cuya
+  - cuyos
+  - cuyas
+conjunctions:
+  - y
+  - e
 emptyMarkers:
   - nada
   - nada más

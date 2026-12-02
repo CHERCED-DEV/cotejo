@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { analyze } from 'cotejo-core'
+import { analyze, DEFAULT_RULES, extendRuleSet } from 'cotejo-core'
 import { only, run } from '../helpers.js'
 
 const DETAIL = 'structure.implementation-detail'
 const EXCLUDES = 'structure.excludes-required'
+const COMPOUND = 'structure.compound-criterion'
 
 const cherced = (body: string, excludes = '## No incluye\n\n- Pagos en línea.\n') => `# 060 — Exportar pedidos\n\n## Qué hace\n\nExporta los pedidos del día.\n\n${body}\n\n${excludes}`
 const english = (body: string, excludes = '## Out of Scope\n\n- Online payments.\n') => `# 061 — Export orders\n\n## What it does\n\nIt exports the orders of the day for the support team.\n\n${body}\n\n${excludes}`
@@ -165,5 +166,95 @@ describe('«No incluye» obligatorio y nunca vacío (structure.excludes-required
     const r = run('# Feature Specification: Algo\n\n## User Scenarios & Testing\n\nTexto.\n\n## Requirements\n\n- **FR-001**: Algo.\n\n## Success Criteria\n\n- **SC-001**: Algo.\n')
     expect(r.profile).toBe('speckit')
     expect(only(r, EXCLUDES)).toEqual([])
+  })
+})
+
+describe('criterios atómicos (structure.compound-criterion)', () => {
+  const criteria = (lines: readonly string[]) => cherced(['## Criterios de éxito', '', ...lines].join('\n'))
+
+  it('marca en español dos metas, dos resultados y un criterio con subpuntos, con una nota por criterio', () => {
+    const text = criteria([
+      '- **SC-6001** La página carga en 300 ms o menos en p95 y la tasa de error queda por debajo del 1 %.',
+      '- **SC-6002** El reporte se guarda en la cuenta y el operador recibe un aviso.',
+      '- **SC-6003** Costo en una laptop de 4 núcleos para 10.000 líneas:',
+      '  - la capa determinista, en 1 s o menos;',
+      '  - todo, en 5 min o menos.',
+    ])
+    const f = only(run(text), COMPOUND)
+    expect(f.map((x) => [x.components.criterion, x.components.reason, x.components.first, x.components.second])).toEqual([
+      ['SC-6001', 'figures', '300 ms o menos', 'por debajo del 1 %'],
+      ['SC-6002', 'results', 'El reporte se guarda en la cuenta', 'el operador recibe un aviso'],
+      ['SC-6003', 'figures', '1 s o menos', '5 min o menos'],
+    ])
+    expect(f.every((x) => x.severity === 'note' && x.score === 0.6)).toBe(true)
+    expect(f[0]?.why.es).toBe('El criterio SC-6001 junta dos metas, «300 ms o menos» y «por debajo del 1 %»: si falla, no dice cuál de las dos comprobaciones no se cumplió.')
+    expect(f[0]?.why.en).toBe('Criterion SC-6001 joins two targets, «300 ms o menos» and «por debajo del 1 %»: when it fails, it does not say which of the two checks was missed.')
+  })
+
+  it('marca en español un escenario con dos acciones encadenadas', () => {
+    const text = cherced('## Historias de usuario\n\n### H1 — Aprobar (P1)\n\n1. **Dado** un pedido, **cuando** el operador lo aprueba, **entonces** queda confirmado, y **cuando** lo anula, **entonces** vuelve a pendiente.\n')
+    const f = only(run(text), COMPOUND)
+    expect(f.map((x) => [x.components.criterion, x.components.reason])).toEqual([['L11', 'actions']])
+    expect(f[0]?.why.es).toMatch(/^El escenario de la línea 11 junta dos acciones con su resultado/)
+  })
+
+  it('no marca en español una carga con su meta, enumeraciones, sujetos compuestos, paréntesis, rangos ni metas iguales', () => {
+    const text = criteria([
+      '- **SC-6001** La exportación tarda 5 s o menos para 10.000 pedidos.',
+      '- **SC-6002** El reporte incluye el número, la fecha y el valor de cada pedido.',
+      '- **SC-6003** El texto y sus imágenes siguen en pantalla.',
+      '- **SC-6004** El tablero muestra el total (con impuestos y envío) en pantalla.',
+      '- **SC-6005** La respuesta tarda entre 2 y 5 s.',
+      '- **SC-6006** La carga y la exportación tardan 5 s o menos, cada una en 5 s o menos.',
+      '- **SC-6007** El costo es de 0,05 USD o menos por corrida, y se mide con la batería.',
+    ])
+    expect(only(run(text), COMPOUND)).toEqual([])
+  })
+
+  it('no marca por defecto un escenario con dos resultados de la misma acción; el parámetro lo enciende', () => {
+    const text = cherced('## Historias de usuario\n\n### H1 — Copiar (P1)\n\n1. **Dado** un bloque de código, **cuando** la lectora pulsa «Copiar», **entonces** el código queda en el portapapeles y un aviso lo confirma.\n')
+    expect(only(run(text), COMPOUND)).toEqual([])
+    const strict = extendRuleSet(DEFAULT_RULES, { rules: [{ id: COMPOUND, params: { scenarioResults: true } }] })
+    const f = only(analyze({ text }, { rules: strict }), COMPOUND)
+    expect(f.map((x) => [x.components.reason, x.components.second])).toEqual([['results', 'un aviso lo confirma']])
+  })
+
+  it('marca en inglés dos metas, dos resultados y dos acciones', () => {
+    const text = english(
+      [
+        '## Success Criteria',
+        '',
+        '- **SC-6101** Pages load in 2 s or less and the error rate stays below 1 %.',
+        '- **SC-6102** The export finishes and the user receives an email.',
+        '',
+        '## User Stories',
+        '',
+        '1. **Given** an order, **When** the operator approves it, **Then** it is confirmed, and **When** they cancel it, **Then** it goes back to pending.',
+      ].join('\n'),
+    )
+    const r = run(text)
+    expect(r.lang).toBe('en')
+    expect(only(r, COMPOUND).map((x) => [x.components.criterion, x.components.reason])).toEqual([
+      ['SC-6101', 'figures'],
+      ['SC-6102', 'results'],
+      ['L14', 'actions'],
+    ])
+    expect(only(r, COMPOUND)[2]?.why.en).toMatch(/^The scenario on line 14 joins two actions with their outcome/)
+  })
+
+  it('no marca en inglés una carga con su meta, una enumeración ni dos resultados de un escenario', () => {
+    const text = english(
+      [
+        '## Success Criteria',
+        '',
+        '- **SC-6101** The export takes 5 s or less for 10,000 orders.',
+        '- **SC-6102** The report includes the number, the date and the amount.',
+        '',
+        '## User Stories',
+        '',
+        '1. **Given** a code block, **When** the reader clicks Copy, **Then** the code is copied and a toast confirms it.',
+      ].join('\n'),
+    )
+    expect(only(run(text), COMPOUND)).toEqual([])
   })
 })

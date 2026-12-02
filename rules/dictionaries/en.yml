@@ -316,6 +316,182 @@ defaultMarkers:
   - default
   - by default
   - defaults to
+resultVerbs:
+  - shows
+  - displays
+  - returns
+  - receives
+  - receive
+  - sees
+  - see
+  - hears
+  - saves
+  - stores
+  - sends
+  - records
+  - logs
+  - creates
+  - deletes
+  - removes
+  - opens
+  - closes
+  - rejects
+  - accepts
+  - marks
+  - redirects
+  - loads
+  - downloads
+  - exports
+  - validates
+  - blocks
+  - notifies
+  - announces
+  - renders
+  - appears
+  - appear
+  - disappears
+  - fails
+  - passes
+  - finishes
+  - completes
+  - contains
+  - contain
+  - includes
+  - include
+  - keeps
+  - updates
+  - publishes
+  - starts
+  - stops
+  - resumes
+  - writes
+  - reads
+  - asks
+  - charges
+  - generates
+  - produces
+  - reaches
+  - finds
+  - offers
+  - emits
+  - reports
+  - prints
+  - hides
+  - highlights
+  - enables
+  - disables
+  - retries
+  - restores
+  - responds
+  - replies
+  - explains
+  - confirms
+  - replaces
+  - adds
+  - gets
+  - get
+  - gives
+  - becomes
+  - become
+  - remains
+  - remain
+  - stays
+  - stay
+  - takes
+  - goes
+  - moves
+  - changes
+  - lists
+  - skips
+  - says
+  - tells
+  - links
+  - uses
+  - indicates
+  - suggests
+  - refuses
+  - treats
+  - is
+  - are
+  - has
+  - does
+comparatorsBefore:
+  - at least
+  - at most
+  - no more than
+  - no less than
+  - no fewer than
+  - less than
+  - fewer than
+  - more than
+  - greater than
+  - up to
+  - within
+  - under
+  - below
+  - above
+  - a maximum of
+  - a minimum of
+  - maximum of
+  - minimum of
+  - "≤"
+  - "≥"
+  - "<="
+  - ">="
+  - "<"
+  - ">"
+comparatorsAfter:
+  - or less
+  - or fewer
+  - or more
+  - or lower
+  - or higher
+  - or below
+  - or above
+  - at most
+  - at least
+  - at the most
+determiners:
+  - the
+  - a
+  - an
+  - its
+  - their
+  - his
+  - her
+  - this
+  - that
+  - these
+  - those
+  - each
+  - every
+  - another
+  - other
+  - all
+preverbs:
+  - it
+  - they
+  - he
+  - she
+  - also
+  - then
+  - still
+  - only
+  - always
+  - immediately
+  - automatically
+  - again
+  - now
+relativeWords:
+  - which
+  - who
+  - whom
+  - whose
+  - where
+  - when
+  - that
+conjunctions:
+  - and
 emptyMarkers:
   - none
   - nothing

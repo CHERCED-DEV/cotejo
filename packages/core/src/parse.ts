@@ -288,7 +288,8 @@ export function parseMarkdown(source: string): ParsedMarkdown {
       const blk = blocks[item.block]
       if (blk && blk.kind === 'item') {
         blk.inline = inline(item.parts)
-        blk.endLine = (item.parts[item.parts.length - 1] as Part).line
+        const last = item.parts[item.parts.length - 1]
+        if (last) blk.endLine = last.line
       }
     }
     item = null
@@ -427,7 +428,12 @@ export function parseMarkdown(source: string): ParsedMarkdown {
       continue
     }
     const lm = LIST_MARKER.exec(content)
-    if (lm && !(lazy && para && /^\d/.test(content) && !/^1[.)]/.test(content) && !item)) {
+    const top = stack[stack.length - 1]
+    const emptyMarker = lm !== null && content.slice(lm[0].length).trim().length === 0
+    const insideItem = item !== null && top !== undefined && indent >= top.contentCol
+    const continuesText = (para !== null && item === null) || insideItem
+    const cannotInterrupt = lazy && continuesText && (emptyMarker || (/^\d/.test(content) && !/^1[.)]/.test(content)))
+    if (lm && !cannotInterrupt) {
       flushAll()
       while (stack.length > 0 && indent < (stack[stack.length - 1] as Open).contentCol) stack.pop()
       const marker = lm[1] as string

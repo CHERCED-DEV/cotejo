@@ -69,3 +69,20 @@ describe('utilidades del núcleo', () => {
     expect(sha256Hex(text)).toHaveLength(64)
   })
 })
+
+describe('parser: ítems vacíos y números al inicio de una línea', () => {
+  it('una línea que empieza con «28.» dentro de un ítem sigue su texto y no rompe el análisis (regresión de la 0.2.0)', () => {
+    const text = '# 060 — Algo\n\n## Requisitos\n\n- **FR-6001** Con Node 22, los paquetes pasan a la versión del\n  28.\n- **FR-6002** Otro.\n'
+    const doc = ingest(text, 'spec.md', [DEFAULT_RULES.dictionaries.es])
+    expect(doc.units.map((u) => [u.label, u.text])).toEqual([
+      ['FR-6001', 'FR-6001 Con Node 22, los paquetes pasan a la versión del 28.'],
+      ['FR-6002', 'FR-6002 Otro.'],
+    ])
+    expect(() => run(text)).not.toThrow()
+  })
+
+  it('un ítem vacío entre dos listas no rompe el análisis y las listas no cambian', () => {
+    const doc = ingest('1. Uno\n2. Dos\n-\n- Cuatro\n', 'x.md', [DEFAULT_RULES.dictionaries.es])
+    expect(doc.units.map((u) => u.text)).toEqual(['Uno', 'Dos', '', 'Cuatro'])
+  })
+})

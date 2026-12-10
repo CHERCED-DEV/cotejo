@@ -83,7 +83,7 @@ runs:
         sarif_file: ${{ steps.cotejo.outputs.sarif }}
         category: cotejo
 
-    - name: Sin permisos de code scanning (fork): el reporte queda como artefacto
+    - name: 'Sin permisos de code scanning (fork): el reporte queda como artefacto'
       if: always() && steps.cotejo.outputs.sarif != '' && (steps.upload.outcome == 'failure' || inputs.subir-sarif != 'true')
       uses: actions/upload-artifact@v4
       with:
